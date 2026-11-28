@@ -1,7 +1,7 @@
 # E-stop input
 
 !!! warning "First five V2 boards — swapped pinouts"
-    Use the [corrected batch firmware](firmware.md#first-five-v2-boards-swapped-pinouts). On these boards E-stop uses **D49**, not D48; the external switch uses **D48**. J5 contact wiring is unchanged. The manual D48 settings below apply to the standard pin mapping. The batch download is configured for a **normally-open** E-stop.
+    Use the [corrected batch firmware](firmware.md#first-five-v2-boards-swapped-pinouts). On these boards E-stop uses **D49**, not D48; the external switch uses **D48**. J5 contact wiring is unchanged. The manual D48 settings below apply to the standard pin mapping. Choose the normally-open or normally-closed download to match your contact. With the normally-closed build, opening or disconnecting the loop requests a stop.
 
 J5 pin 6 is an **input** for a stop contact. It is not an output and does not remove motor power. Although its circuit includes an optocoupler, shared grounds mean the shield is not fully galvanically isolated.
 

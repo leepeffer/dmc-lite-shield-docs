@@ -30,16 +30,19 @@ If your GIGA arrived configured, record its firmware version and input options b
 
 ### First five V2 boards — swapped pinouts
 
-**Use this corrected package only for the first five V2 boards with reversed Arduino header pin assignments.** It is the original Dragonframe sketch pair with corrected pin definitions, not the standalone diagnostic sketch.
+Choose the download that matches your E-stop contact. Both packages include the corrected GIGA pin assignments for the first five V2 boards.
 
-**[Download: first five V2 boards — swapped pinouts — normally-open E-stop](../downloads/dmc-lite-v2-first-five-swapped-pinouts-2026-11-09-normally-open.zip)**
+| First-five firmware download | When Dragonframe receives a stop request |
+|---|---|
+| [Normally-open E-stop ZIP](../downloads/dmc-lite-v2-first-five-swapped-pinouts-2026-11-09-normally-open.zip) | Contact closes |
+| [Normally-closed E-stop ZIP](../downloads/dmc-lite-v2-first-five-swapped-pinouts-2026-11-28-normally-closed.zip) | Contact opens, including when the loop is disconnected |
 
 - Corrects all eight STEP/DIR pairs, camera meter/shutter, logic outputs, E-stop and external button. Dragonframe motion and communication code is unchanged.
-- **Normally-open E-stop:** closing the contact requests a stop. E-stop uses **D49**; the external button uses **D48**. External connector wiring is unchanged.
+- Wire the E-stop dry contact between **J5 pin 6** and **GND (pin 1 or 7)**. Both packages use **D49** for E-stop and **D48** for the external button.
 - **Upload both sketches:** `dmc_m7` to **Main core**, then `dmc_m4` to **M4 Co-processor**. Use **1.5MB M7 + 0.5MB M4** for both, with motor power off. Uploading only M7 will not fix the motor pins.
 - After both uploads, disconnect all GIGA/shield power, including USB, then reconnect and test in Dragonframe. Full instructions are in `START-HERE.txt` inside the ZIP.
 
-**Both cores compile; physical-board testing is pending.** Prepared November 9, 2026 with Arduino Mbed OS Giga Boards **4.5.0**. Verify stop behavior and test one unloaded motor slowly in both directions before completing the [board checklist](../testing.md). Original Dragonframe/DZED notices are preserved; this is our batch configuration, not an official Dragonframe release.
+**Both cores compile; physical-board testing is pending.** Built with Arduino Mbed OS Giga Boards **4.5.0**. Verify stop behavior and test one unloaded motor slowly in both directions before completing the [board checklist](../testing.md). Original Dragonframe/DZED notices are preserved; this is our batch configuration, not an official Dragonframe release.
 
 Do not use this package on V1 or boards corrected to the standard pin mapping. Do not use the standard-pin downloads or manual pin settings below on these first five boards. See the [two pin mappings](../hardware/wiring.md#giga-signals-for-firmware-configuration).
 
