@@ -1,40 +1,32 @@
-# First setup
+# 1. Connect Hardware
 
 <div class="guide-desktop" markdown>
 
-[![Computer connects by USB to GIGA and shield; STEP/DIR to external driver; separate driver supply powers motor.](../assets/images/system-connections.svg)](../assets/images/system-connections.svg)
+[![System wiring: Computer via USB to GIGA + shield, STEP/DIR to external driver, separate power supply to driver and motor.](../assets/images/system-connections.svg)](../assets/images/system-connections.svg)
 
 </div>
 
 <div class="guide-mobile" markdown>
 
-
-
-1. **Computer → GIGA + shield:** USB data cable; Dragonframe talks to dmc-lite.
-2. **Shield → external driver:** STEP/DIR signal cable.
-3. **External driver → motor:** motor winding cable.
-4. **Separate motor supply → external driver:** follow its manual. The shield does not power motors.
+1. **Computer → GIGA + shield:** USB-C data cable
+2. **Shield → external driver:** RJ45 or DB37 signal cable
+3. **External driver → motor:** Motor cable
+4. **Motor power supply → external driver**
 
 [Open full diagram](../assets/images/system-connections.svg)
 
 </div>
 
+Check your [equipment list](prerequisites.md) and confirm that the board says **`DMC Lite · Rev 3`**.
 
+1. **Power everything off.** Unplug USB, 12 V, and motor power.
+2. **Mount the shield on the GIGA.** Align all header pins, then press down evenly. Do not force it.
+3. **Wire one axis.** Check your cable against the [pinout](../hardware/wiring.md) and your driver's manual. Set motor current and microstepping on the driver.
+4. **Connect USB, with motor power off.** The green power LED must light. A [12 V supply](../hardware/power.md) is optional.
+5. **[Flash the Arduino](../setup/firmware.md)** and **[connect Dragonframe](../setup/dragonframe.md)**.
+6. **Test your [E-stop](../setup/estop.md)** and physical power cutoff.
+7. **Jog slowly.** Clear the travel path, turn on motor power, and make a short move. Check direction, distance, and stopping before you add more axes.
 
-## Before connecting
+Wires enter the `J5` screw terminal from the right edge:
 
-Confirm your board matches the V2 socketed DIP version in this guide. Check the shipment against its packing list and inspect for bent pins, loose ICs or damage. Gather the [required equipment](prerequisites.md).
-
-1. Disconnect USB, GIGA power and motor-driver power. Align all shield headers with the GIGA sockets; check for offset or bent pins before pressing evenly. Do not force it.
-2. Confirm the GIGA has a matching pair of dmc-lite firmware sketches. If its configuration is unknown, follow [firmware setup](../setup/firmware.md); do not assume optional inputs are enabled.
-3. Select one axis. With everything unpowered, check its cable against the [RJ45 or DB37 pinout](../hardware/wiring.md) and the external driver's manual. Set the driver's motor current and microstepping for your motor.
-4. Connect the GIGA to the computer with a USB data cable. Check the green power LED. Leave motor power off while establishing the [Dragonframe connection](../setup/dragonframe.md).
-5. Configure and test the [stop input](../setup/estop.md) and your rig's independent means of stopping motion. Keep travel clear; support loads that could fall.
-6. Enable motor power. Jog one axis at low speed over a short distance. Check channel, direction, distance and stop behavior before increasing speed or adding axes.
-7. Add [triggers and switches](../setup/triggers.md) individually, testing each without its final load first.
-
-A channel LED means STEP signal activity. It does not prove that the motor moved or reached its intended position.
-
-## Board in three dimensions
-
-[![Three-quarter Fusion CAD view showing motor ports, terminal block, socketed driver positions and DB37.](../assets/images/board-isometric-view.svg)](../assets/images/board-isometric-view.svg)
+[![3D view of the J5 screw terminal, next to motor port CH4.](../assets/images/j5-3d.png)](../assets/images/j5-3d.png)

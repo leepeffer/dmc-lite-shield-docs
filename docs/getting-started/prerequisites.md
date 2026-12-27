@@ -1,14 +1,24 @@
-# Equipment you need
+# Prerequisites
 
-- V2 socketed DIP DMC Lite Shield and Arduino GIGA R1 WiFi.
-- Computer running Dragonframe, plus a USB-C **data** cable for the GIGA.
-- External step/direction motor driver and suitable motor for each axis.
-- Separate motor power supply sized for those drivers and motors.
-- Verified signal cables; see [wiring](../hardware/wiring.md).
-- A stop arrangement appropriate to the rig; see [E-stop](../setup/estop.md).
+## Required
 
-Choose external drivers by their actual input circuit, voltage/current requirements and timing—not simply the label “5 V compatible.” RJ45 provides complementary STEP/DIR signals; DB37 provides positive, single-ended signals. Neither connector supplies motor power.
+- **DMC Lite Shield (Rev 3)** and **Arduino GIGA R1 WiFi**
+- **Computer with Dragonframe** *(2024.01 or newer)* and a **USB-C data cable**
+- **External STEP/DIR driver** and motor for each axis
+- **Motor power supply** for your drivers
+- **Signal cables** that match the [pinouts](../hardware/wiring.md)
+- **Stop switch and power cutoff** for your rig ([E-Stop Setup](../setup/estop.md))
 
-Optional equipment includes a normally open pushbutton for SWITCH, a device with a compatible low-voltage trigger input, and a camera-specific remote-release cable.
+## Optional
 
-This guide was checked against Dragonframe 2026 documentation. dmc-lite was introduced with Dragonframe 2024.01; that software history is not a board qualification for every release or edition. Confirm your software exposes dmc-lite before commissioning the rig. [Official manuals](../references.md).
+- **Regulated 12 V DC supply** ([12 V Power Input](../hardware/power.md))
+- **Normally-open pushbutton** for `SWITCH`
+- **Accessory** with a dry-contact or 5 V logic input
+- **Camera remote-release cable** for `J6`
+
+## Choosing motor drivers
+
+Check your driver's input voltage, current, and timing against these outputs:
+
+- **RJ45:** differential 5 V (`STEP+`/`STEP−`, `DIR+`/`DIR−`)
+- **DB37:** single-ended 5 V (`STEP+`, `DIR+`)

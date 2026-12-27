@@ -1,60 +1,44 @@
-# Replacing a damaged line-driver IC
+# Replacing a Driver
 
-For the **V2 socketed DIP board**, buy **Texas Instruments AM26C31INE4**, **16-pin PDIP, package N**. **AM26C31IN** is the ordering equivalent listed by TI. Check manufacturer and package on the distributor listing; the chip may be marked `AM26C31IN`. [TI ordering information](https://www.ti.com/product/AM26C31/part-details/AM26C31IN) · [datasheet and pin-1 drawing](https://www.ti.com/lit/ds/symlink/am26c31.pdf).
+Four **socketed** chips (`U1`–`U4`) send the motor signals. You can replace one without soldering.
 
-An AM26C31 in SOIC, SSOP or TSSOP will not plug into this socket. The AM26C31 is a signal line driver on the shield; it is different from the external power driver that drives the motor windings.
+!!! info "Replacement part"
+    **Texas Instruments `AM26C31INE4`** or **`AM26C31IN`**, **16-pin PDIP (package `N`)**. Surface-mount versions will **not** fit.  
+    [TI part page](https://www.ti.com/product/AM26C31/part-details/AM26C31IN) · [Datasheet (PDF)](https://www.ti.com/lit/ds/symlink/am26c31.pdf)
 
-## Which socket serves my channel?
+## Socket-to-channel map
 
-| Socket reference | Channels |
+| Socket | Channels (RJ45 and DB37) |
 |---|---|
-| U1 | 1 and 2 |
-| U2 | 3 and 4 |
-| U5 | 5 and 6 |
-| U6 | 7 and 8 |
-
-Each chip carries STEP and DIR for two channels, including the positive signals used by DB37. One damaged chip can affect either or both channels, or only one signal. An LED alone cannot diagnose it.
+| `U1` | 1 & 2 |
+| `U2` | 3 & 4 |
+| `U3` | 5 & 6 |
+| `U4` | 7 & 8 |
 
 <div class="guide-desktop" markdown>
 
-[![U1 channels 1–2, U2 channels 3–4, U5 channels 5–6 and U6 channels 7–8; pin 1 at upper left.](../assets/images/driver-map.svg)](../assets/images/driver-map.svg)
+[![Driver socket map: U1 (CH1–2), U2 (CH3–4), U3 (CH5–6), U4 (CH7–8), with pin 1 at upper left.](../assets/images/driver-map.svg)](../assets/images/driver-map.svg)
 
 </div>
 
 <div class="guide-mobile" markdown>
 
-![driver map detail 1; meaning below.](../assets/images/driver-map-detail-1.svg)
+![U1 and U2 socket orientation](../assets/images/driver-map-detail-1.svg)
 
-![driver map detail 2; meaning below.](../assets/images/driver-map-detail-2.svg)
-
-| IC | Channels |
-|---|---|
-| U1 | 1 + 2 |
-| U2 | 3 + 4 |
-| U5 | 5 + 6 |
-| U6 | 7 + 8 |
-
-**Pin 1:** upper-left socket contact in these views. Verify the physical PCB marking.
-
-**Replacement:** TI AM26C31IN / AM26C31INE4, 16-pin PDIP (N). Disconnect power first.
+![U3 and U4 socket orientation](../assets/images/driver-map-detail-2.svg)
 
 [Open full diagram](../assets/images/driver-map.svg)
 
 </div>
 
+## Fix the cause first
 
+Look for a shorted cable, a V1 cable that grounds RJ45 pins 2 or 6, or incorrect receiver wiring. If the socket or board looks burnt, contact [Support](../support.md) before you apply power.
 
-## Before replacing
+## Replacement steps
 
-Disconnect all power, including USB and external receiver connections that could feed voltage back. Look for cable shorts, incorrect pinouts, an output wired to ground or supply, and incorrect receiver wiring. Correct the cause first or the new IC may fail too. If the board/socket is scorched, a pad is damaged, or the cause is unknown, contact [support](../support.md) before powering it again.
-
-## Replacement procedure
-
-1. Record the affected channel and IC reference. Photograph the original orientation, then verify pin 1 against the PCB marking and TI drawing. Do not assume a previously installed chip was correct.
-2. Use static-safe handling. With the board unpowered, use a DIP extractor to lift the IC evenly from its socket. Avoid bending the socket, levering on nearby components or pulling one end sharply upward.
-3. Check the empty socket for damage or debris. Align the new chip's pin 1 with the verified PCB pin 1. Check all 16 leads enter their contacts; press evenly. A folded lead can look seated from above.
-4. Inspect for reversed orientation, missed contacts and bent legs before applying power. If orientation cannot be established, stop and obtain a verified board photograph or support guidance.
-5. Start with external motor power off. If there is unexpected heating, smell or abnormal behavior, disconnect power immediately. Test the repaired outputs using appropriate test equipment or a verified receiver.
-6. Reconnect one known-good axis with power off, then test slow movement in both directions. Check **both channels** served by the IC before normal use.
-
-This procedure applies only to socketed drivers. Soldered ICs and damaged sockets require suitable rework equipment and experience.
+1. **Power off.** Unplug USB, 12 V, and motor drivers. Photograph the chip.
+2. **Remove the old chip.** Use ESD precautions. Lift it straight out with a DIP extractor.
+3. **Fit the new chip.** Align **pin 1** with the mark on the board, not with the old chip. Line up all 16 legs and press down evenly.
+4. **Check the legs.** None must be bent or outside the socket.
+5. **Test.** With motor power **off**, connect USB and check for heat. Then slowly jog **both channels** of that chip in both directions.

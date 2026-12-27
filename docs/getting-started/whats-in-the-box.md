@@ -1,7 +1,10 @@
-# Check your shipment
+# What's in the Box
 
-Use your order confirmation and packing list for the contents of your purchase. A standard contents list for the V2 production package has not yet been confirmed.
+Your packing list shows the exact contents. Before you apply power:
 
-Before installation, identify the board revision, inspect the headers and connectors, and check that each fitted driver is seated squarely. Photograph any shipping damage before applying power.
+- Confirm that the board says **`DMC Lite · Rev 3`**.
+- Look for bent pins and shipping damage. Photograph any damage.
+- Check that all four driver chips (`U1`–`U4`) are fully seated.
 
-Do not assume the package includes a GIGA, flashed firmware, motors, external drivers, power supplies, cables or mounting hardware unless your order lists them. See [equipment required](prerequisites.md).
+!!! note "Typically sold separately"
+    Arduino GIGA R1 WiFi, motor drivers, motors, power supplies, cables, and mounting hardware. See [Prerequisites](prerequisites.md).

@@ -1,41 +1,34 @@
-# Frequently asked questions
+# FAQ
 
-## Which replacement driver chip do I buy?
+### Which replacement driver chip do I buy?
+**TI `AM26C31INE4`** or **`AM26C31IN`**, **16-pin PDIP**. See [Replacing a Driver](hardware/driver-replacement.md).
 
-For V2 socketed DIP: **TI AM26C31INE4**, 16-pin PDIP (N), or TI's equivalent **AM26C31IN** ordering code. Follow the [replacement guide](hardware/driver-replacement.md). This is the shield's signal IC, not the external motor power driver.
+### Can I plug the RJ45 ports into an Ethernet switch?
+**No.** They carry motor signals and +5 V. Never connect Ethernet or PoE.
 
-## Can I plug the RJ45 ports into a network?
+### Does the shield power my motors?
+**No.** Each motor needs an external driver with its own power supply.
 
-No. They carry motion signals and accessory +5 V, not Ethernet. See [pinouts](hardware/wiring.md).
+### Does a blue STEP LED prove the motor moved?
+**No.** It only shows that the shield sends step pulses.
 
-## Does the shield power my motors?
+### How many trigger outputs are there?
+**Two:** a 5 V logic output (`J5` pin 4) and a dry-contact relay (`J5` pins 5–6). See [Triggers](setup/triggers.md).
 
-No. Each motor needs an external driver and suitable motor supply. Do not use the connector's +5 V accessory pins for motor power.
+### Can I power the board from 12 V? Or 24 V?
+**12 V: yes**, at `J5` pins 1 and 2. **24 V: never.** See [12 V Power Input](hardware/power.md).
 
-## Does a channel LED prove the motor moved?
+### Can I use the Dragonframe sketch without changes?
+**Yes**, for motors, camera, relay, and logic output. [Turn on](setup/firmware.md#input-settings) E-stop and `SWITCH` if you need them.
 
-No. It shows STEP signal activity, without position or driver feedback. See [LED meanings](hardware/indicators.md).
+### Can I wire a physical button to shoot a frame?
+**Yes**, between `J5` pins 7 and 9. See [Pushbutton to shoot a frame](setup/triggers.md#pushbutton-to-shoot-a-frame).
 
-## Is the relay another independent trigger beyond LOG1 and LOG2?
+### Does the E-stop input cut motor power?
+**No.** It is a firmware stop request. Use a physical power cutoff if your rig could cause injury or drop a load. See [E-Stop Setup](setup/estop.md).
 
-No. **LOG1 drives the relay**; LOG2 is available at J5 pin 2. Relay pins 3/4 are a floating contact pair, not voltage outputs.
+### Is this the same as a Dragonframe DMC-32?
+**No.** It has 8 STEP/DIR axes, with no crane virtualization or physical DMX output.
 
-## Can I use a button to shoot a frame?
-
-Yes, with the SWITCH input enabled in firmware and the action assigned in Dragonframe. Wire a normally open button from J5 pin 5 to GND; see [triggers](setup/triggers.md).
-
-## Does the stop button cut motor power?
-
-No. It requests a firmware stop and must be enabled/configured. It is not a safety-rated power disconnect. See [E-stop setup](setup/estop.md).
-
-## Is this the same as a DMC-32?
-
-No. dmc-lite provides eight axes without crane virtualization or physical DMX output. Similar connector conventions do not establish all features or cable/load compatibility.
-
-## Does this guide apply to V1?
-
-No. It describes the October 16, 2026 V2 socketed DIP design. Confirm your revision before using the pinouts or service procedure.
-
-## Are firmware, cables or the GIGA included?
-
-Check your order and packing list. See [shipment checks](getting-started/whats-in-the-box.md). Availability, shipping estimates, warranty and bundle contents must come from the seller, not assumptions in this manual.
+### Does this manual apply to V1 boards?
+**No.** V1 has different RJ45 pinouts and soldered drivers. See [Changelog](changelog.md).
