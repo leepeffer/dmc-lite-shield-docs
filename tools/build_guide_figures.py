@@ -1,13 +1,25 @@
 #!/usr/bin/env python3
-"""Build SVG documentation diagrams; embedded source PNG remains unchanged."""
+"""Build the SVG figures from the CAD views of the assembled Rev 3 board.
+
+    uv run --with pillow python tools/build_guide_figures.py
+
+board-top.webp and board-iso.webp come from prepare_board_images.py.
+"""
 from pathlib import Path
 from html import escape
+from io import BytesIO
 import base64
+from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs/assets/images'
-DATA=base64.b64encode((OUT/'board-top-source.png').read_bytes()).decode()
+TOP=Image.open(OUT/'board-top.webp').convert('RGBA'); ISO=Image.open(OUT/'board-iso.webp').convert('RGBA')
+def data(im,px):
+ """Embed an image at the given maximum width."""
+ if im.width>px: im=im.resize((round(px),round(im.height*px/im.width)),Image.LANCZOS)
+ b=BytesIO();im.save(b,'WEBP',quality=88,method=4);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 INK='#14243b'; BLUE='#245bcc'; TEAL='#087f8c'; AMBER='#a55300'; MUTED='#516176'
-# Size of board-top-source.png, and board millimetres to image pixels (checked against J5, U1 and a mounting hole).
+# Figure coordinates: 15.73 units per board millimetre. board-top.webp shows FULL at 4 px per unit.
+FULL=(-40,-20,1280,1600)
 W,H=1200,1525
 def P(x,y): return 562.3+15.73*x,107.4-15.73*y
 class Figure:
@@ -23,31 +35,39 @@ class Figure:
  def dot(self,x,y,label,color=BLUE,r=17):
   self.items.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color}" stroke="white" stroke-width="3"/>');self.text(x,y+6,label,18,'white',True,'middle')
  def ring(self,x,y,r=15,color=BLUE):
+  self.items.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="white" stroke-width="8"/>')
   self.items.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{color}" stroke-width="4"/>')
- def board(self,x,y,w,h,crop=(0,0,W,H)):
-  a,b,c,d=crop
-  self.items.append(f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="{a} {b} {c} {d}" preserveAspectRatio="xMidYMid meet"><image width="{W}" height="{H}" href="data:image/png;base64,{DATA}"/></svg>')
+ def board(self,x,y,w,h,crop=FULL):
+  """Draw one area of the top view, fitted and centred in the box."""
+  a,b,c,d=crop;k=min(w/c,h/d);x+=(w-c*k)/2;y+=(h-d*k)/2
+  im=TOP.crop([round((a+40)*4),round((b+20)*4),round((a+40+c)*4),round((b+20+d)*4)])
+  self.image(im,x,y,c*k,d*k)
+ def image(self,im,x,y,w,h):
+  self.items.append(f'<image x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" href="{data(im,w*2.5)}"/>')
+ def whole(self,x,y,k):
+  """Draw the whole board with figure unit (0,0) at (x,y) and scale k."""
+  self.board(x-40*k,y-20*k,1280*k,1600*k)
  def card(self,x,y,num,title,lines,w=620,color=BLUE):
   self.box(x,y,w,86+max(0,len(lines)-1)*26);self.dot(x+28,y+29,num,color);self.text(x+57,y+36,title,25,bold=True)
   for i,s in enumerate(lines):self.text(x+57,y+65+i*26,s,20,color=MUTED)
- def footer(self,s='Rev 3 • Board layout drawing; parts are not shown • Power off before changing wiring.'):
+ def footer(self,s='Rev 3 • CAD view of the assembled board • Power off before changing wiring.'):
   self.text(40,self.h-24,s,18,color=MUTED)
  def save(self,name):
   (OUT/name).write_text(''.join(self.items)+'</svg>\n')
-# Overview: one unchanged board render with numbered landmarks.
+# Overview: the whole board with numbered landmarks.
 f=Figure('Meet your DMC Lite Shield','Top view • Camera at upper left; DB37 at the bottom.',1100)
-f.board(25,125,635,807)
-for x,y,n in [(100,30,1),(448,375,2),(1137,302,3),(598,760,4),(780,1372,5),(425,28,6)]: f.dot(25+x*635/W,125+y*807/H,n)
+f.whole(25,125,635/W)
+for x,y,n in [(95,88,1),(448,375,2),(1137,302,3),(598,760,4),(600,1362,5),(425,28,6)]: f.dot(25+x*635/W,125+y*807/H,n)
 for y,n,t,ls in [(135,1,'Camera remote release',['J6 • Separate meter and shutter contacts.']), (250,2,'Four replaceable line drivers',['U1 / U2 / U3 / U4 • Two axes per IC.']), (365,3,'Controls and triggers',['J5 • 12 V input, logic, relay, switch, E-stop.']), (480,4,'Eight motor-signal ports',['CH1–4 in upper row; CH5–8 below.','RJ45 motion outputs — never Ethernet.']), (620,5,'DB37 motor-signal output',['Same eight axes, single-ended STEP/DIR.']), (735,6,'Status and activity lights',['Power, STEP activity and control inputs.'])]:f.card(725,y,n,t,ls)
 f.box(40,950,1320,72);f.text(65,981,'The shield sends signals. External drivers and a separate supply power the motors.',24,bold=True);f.text(65,1009,'Click any illustration in the manual to open the full-size version.',20,color=MUTED)
 f.footer();f.save('board-tour.svg')
 # LEDs: physical locations checked against CAD component origins; badges offset from LED bodies.
 f=Figure('Read the indicator lights','Numbered rings identify the LEDs; highlight colors are annotations, not simulated illumination.',1180)
-f.board(20,135,680,864)
+f.whole(20,135,680/W)
 leds=[('P',-13.484,2.434,'D11 · POWER','The shield has power.'),('E',35.8,4.6,'D1 · E-STOP INPUT','E-stop terminal is connected to GND.'),('S',11.12,.79,'D28 · SWITCH','Button is pressed.'),('R',25.945,-13.187,'D26 · RELAY','Relay coil is on.'),('L',28.186,-26.171,'D27 · LOGIC OUTPUT','Logic output is on.'),('1',-23.33,-52.668,'D3 · CH1 STEP',''),('2',-13.903,-52.758,'D18 · CH2 STEP',''),('3',3.995,-52.638,'D19 · CH3 STEP',''),('4',22.522,-52.328,'D20 · CH4 STEP',''),('5',-22.206,-77.002,'D21 · CH5 STEP',''),('6',-1.639,-76.982,'D22 · CH6 STEP',''),('7',16.459,-76.888,'D23 · CH7 STEP',''),('8',36.371,-76.728,'D24 · CH8 STEP','')]
 for label,x,y,_,__ in leds:
  x,y=P(x,y);px=20+x*680/W;py=135+y*864/H
- f.ring(px,py,12,TEAL if label.isdigit() else BLUE);f.line(px,py-12,px,py-27);f.dot(px,py-40,label,TEAL if label.isdigit() else BLUE,14)
+ f.line(px,py-12,px,py-27,'white',7);f.ring(px,py,12,TEAL if label.isdigit() else BLUE);f.line(px,py-12,px,py-27,TEAL if label.isdigit() else BLUE);f.dot(px,py-40,label,TEAL if label.isdigit() else BLUE,14)
 for i,(n,x,y,t,d) in enumerate(leds[:5]): f.card(760,135+i*105,n,t,[d],590)
 f.box(760,675,590,310);f.text(785,712,'1–8 · Blue STEP indicators',25,bold=True)
 for i,(_,x,y,t,d) in enumerate(leds[5:]):f.text(785+(i%2)*285,754+(i//2)*40,t,22)
@@ -84,33 +104,40 @@ f.text(65,625,'Twisted pairs: 1 + 2 and 3 + 6.',22,bold=True);f.text(65,657,'STE
 f.box(40,697,1320,65,'#fff3df');f.text(65,736,'Never connect to Ethernet / PoE. Accessory +5 V is not motor power; load budget unqualified.',22,bold=True)
 f.footer();f.save('rj45-pinout.svg')
 # DB37 bank mapping with real connector crop.
-f=Figure('DB37: the same eight axes','Single-ended positive STEP/DIR outputs • CAD view above; logical mapping below.',800)
-f.board(80,125,1240,215,(40,1335,1120,185))
+f=Figure('DB37: the same eight axes','Single-ended positive STEP/DIR outputs • Top view above; logical mapping below.',800)
+f.board(80,115,1240,222,(40,1330,1120,215))
 for i in range(8):
  x=45+i*165;f.box(x,385,150,170);f.text(x+75,424,f'CH{i+1}',27,bold=True,anchor='middle');f.text(x+75,470,f'STEP {i+2}',23,anchor='middle');f.text(x+75,510,f'DIR {i+21}',23,anchor='middle')
 f.text(45,360,'Connector pin numbers — not physical pin positions',21,color=MUTED)
-f.box(40,590,1320,115);f.text(65,627,'GND: 1, 18, 19       +5 V accessory: 20, 37',26,bold=True);f.text(65,668,'Unconnected: 10–17 and 29–36. No negative STEP/DIR signals on DB37.',24)
+f.box(40,590,1320,115);f.text(65,627,'GND: 1, 18, 19 • +5 V accessory: 20, 37',26,bold=True);f.text(65,668,'Unconnected: 10–17 and 29–36. No negative STEP/DIR signals on DB37.',24)
 f.footer('Use embossed pin numbers or a connector drawing; mating and solder views are mirrored.');f.save('db37-pinout.svg')
-# Three practical wiring diagrams, explicit terminal numbers.
-f=Figure('Three ways to connect J5','Conceptual wiring • Locate numbered terminals using the J5 close-up • Power off before wiring.',1050)
-for y,title,left,right in [(145,'A · Button requests a Dragonframe action','J5 SWITCH · pin 7','J5 GND · pin 9'),(425,'B · Relay closes a receiver’s contact input','J5 RLY IN · pin 5','J5 RLY OUT · pin 6'),(705,'C · Logic output drives a logic-trigger input','J5 logic · pin 4','J5 GND · pin 3')]:
- f.box(40,y,1320,245);f.text(65,y+38,title,27,bold=True);f.text(65,y+94,left,23);f.text(65,y+157,right,23)
- f.line(370,y+87,785,y+87);f.line(370,y+150,785,y+150)
- f.box(785,y+62,525,112,'white',TEAL)
- if y==145:
-  f.text(810,y+98,'Normally open pushbutton',25,bold=True);f.text(810,y+140,'Press connects SWITCH to GND.',21);f.text(65,y+214,'Enable D49 in M7 firmware; assign Shoot in Scene → Triggers.',23)
- elif y==425:
-  f.text(810,y+98,'Receiver dry-contact input',25,bold=True);f.text(810,y+140,'Connect across its two input terminals.',21);f.text(65,y+214,'LOGIC_OUT_1 controls the relay. Floating contacts; no voltage supplied. Low-voltage control only.',22)
- else:
-  f.text(810,y+98,'Compatible logic receiver',25,bold=True);f.text(810,y+140,'Top wire: signal. Bottom: common.',21);f.text(65,y+214,'LOGIC_OUT_0. 5 V signal through 1 kΩ. Check the input level and load of your receiver.',22)
-f.footer('Wiring blocks show functions, not internal circuitry. Never connect a lamp or motor directly to the logic output.');f.save('trigger-wiring.svg')
+# Three wiring examples, drawn from the real terminals.
+f=Figure('Three ways to connect J5','Power off before wiring. Do not connect anything here to pin 1 (+12V).',1000)
+crop=(975,62,225,545);k=1.5;bx,by=40,130
+f.board(bx,by,225*k,545*k,crop)
+def J5(n):
+ x,y=P(36.55,-28.1+3.5*(n-1));return bx+(x-crop[0])*k,by+(y-crop[1])*k
+for y,h,title,pins,lines in [
+ (150,258,'Button triggers Dragonframe',[(9,'GND'),(7,'SWITCH')],['Normally open pushbutton. Press connects SWITCH to GND.','Enable D49 in the M7 firmware. Assign Shoot in Scene → Triggers.']),
+ (424,150,'Relay closes a contact input',[(6,'RLY OUT'),(5,'RLY IN')],['Connect to the two input terminals. No voltage supplied.','LOGIC_OUT_1. Low-voltage control only.']),
+ (590,150,'Logic output triggers a 5 V input',[(4,'LOGIC OUTPUT'),(3,'GND')],['Pin 4 is the signal. Pin 3 is the common.','LOGIC_OUT_0. 5 V through 1 kΩ. No lamps or motors.'])]:
+ f.box(660,y,700,h,'white',TEAL);c=y+h/2;f.text(685,c-28,title,27,bold=True)
+ for i,t in enumerate(lines):f.text(685,c+10+i*32,t,21,color=MUTED)
+ for n,t in pins:
+  px,py=J5(n);f.line(px,py,660,py,width=5);f.dot(420,py,n);f.text(450,py-10,t,20,bold=True)
+f.footer();f.save('trigger-wiring.svg')
 # Stop state visual.
-f=Figure('E-stop: match wiring and firmware','J5 pin 8 → stop contact → J5 GND (pin 9). The contact must not apply an external voltage.',730)
+f=Figure('E-stop: match wiring and firmware','J5 pin 8 → stop contact → J5 GND (pin 9). The contact must not apply an external voltage.',1000)
+crop=(975,70,225,120);k=1.9;f.board(40,125,225*k,120*k,crop)
+f.box(800,160,560,150,'white',TEAL);f.text(825,215,'Stop contact',27,bold=True);f.text(825,255,'Voltage-free. Connects pin 8 to pin 9.',22,color=MUTED)
+for n,t in [(9,'GND'),(8,'E-STOP')]:
+ x,y=P(36.55,-28.1+3.5*(n-1));x=40+(x-crop[0])*k;y=125+(y-crop[1])*k
+ f.line(x,y,800,y,width=5);f.dot(530,y,n);f.text(562,y-10,t,22,bold=True)
 for x,title,states in [(40,'Normally open (NO)',[('Released','OPEN','No stop request'),('Pressed','CLOSED','Stop requested'),('Broken wire','OPEN','Not detected as a stop')]),(720,'Normally closed (NC)',[('Released','CLOSED','No stop request'),('Pressed','OPEN','Stop requested'),('Broken wire','OPEN','Stop requested')])]:
- f.box(x,140,640,405);f.text(x+25,185,title,29,bold=True)
+ f.box(x,400,640,405);f.text(x+25,445,title,29,bold=True)
  for i,(a,b,c) in enumerate(states):
-  y=245+i*95;f.text(x+25,y,a,24,bold=True);f.text(x+270,y,b,24,color=TEAL,bold=True);f.text(x+25,y+34,c,23)
-f.box(40,575,1320,85,'#fff3df');f.text(65,608,'Enable D48 in the firmware. For NC, also enable the normally-closed setting.',24,bold=True);f.text(65,641,'Red LED = grounded input. This input requests a firmware stop; it does not cut motor power.',22)
+  y=505+i*95;f.text(x+25,y,a,24,bold=True);f.text(x+270,y,b,24,color=TEAL,bold=True);f.text(x+25,y+34,c,23)
+f.box(40,835,1320,85,'#fff3df');f.text(65,868,'Enable D48 in the firmware. For NC, also enable the normally-closed setting.',24,bold=True);f.text(65,901,'Red LED = grounded input. This input requests a firmware stop; it does not cut motor power.',22)
 f.footer('Test released, pressed and disconnected states before motion. This is not a safety-rated stop circuit.');f.save('estop-states.svg')
 # Firmware visual workflow, not a fake UI screenshot.
 f=Figure('Flash BOTH Arduino cores','Use the matching dmc_m7 and dmc_m4 folders supplied with your Dragonframe installation.',790)
@@ -121,7 +148,8 @@ f.box(40,520,1320,150);f.text(65,561,'Then connect Dragonframe',28,bold=True);f.
 f.footer('Instruction diagram, not an IDE screenshot • Verify compiles only; Upload writes the firmware.');f.save('flashing-workflow.svg')
 # System signal/power view.
 f=Figure('How the system connects','The shield controls external drivers. It does not drive motor windings.',680)
-for x,w,t,sub in [(40,280,'Computer','Dragonframe'),(440,360,'GIGA + shield','dmc-lite firmware'),(930,420,'External motor driver','One per axis')]:
+f.box(440,115,360,280);f.image(ISO,470,120,300,300*ISO.height/ISO.width);f.text(620,383,'Shield on Arduino GIGA',24,bold=True,anchor='middle')
+for x,w,t,sub in [(40,280,'Computer','Dragonframe'),(930,420,'External motor driver','One per axis')]:
  f.box(x,175,w,150);f.text(x+w/2,230,t,27,bold=True,anchor='middle');f.text(x+w/2,276,sub,24,anchor='middle')
 f.line(320,250,440,250);f.text(345,220,'USB',22)
 f.line(800,250,930,250);f.text(811,210,'STEP / DIR',19)
@@ -130,53 +158,53 @@ f.box(40,435,760,120,'#fff3df');f.text(65,479,'Separate motor power supply',27,b
 f.footer('Conceptual system diagram • Check receiver input requirements before connecting RJ45 or DB37.');f.save('system-connections.svg')
 # Camera: do not invent TRS assignment.
 f=Figure('Camera: meter and shutter contacts','J6 is a remote-release interface, separate from camera USB/live view.',650)
-f.board(30,145,570,330,(0,5,240,165))
+f.board(30,145,570,330,(-40,0,320,185))
 f.card(680,145,'T','Tip — shutter',['J6 pad 2 → contact to common'],670)
 f.card(680,245,'R','Ring — meter / focus',['J6 pad 3 → contact to common'],670)
 f.card(680,345,'S','Sleeve — camera common',['J6 pad 1 • Isolated from shield GND'],670)
 f.box(40,510,1320,75,'#fff3df');f.text(65,542,'Camera plugs are different. Compare your cable with your camera manual.',25,bold=True);f.text(65,572,'The same T / R / S legend is printed on the underside of the board.',21)
 f.footer();f.save('camera-contacts.svg')
 # Large-component focus plates: retain source pixels, wash out only the context.
-# Coordinates are pixels in board-top-source.png.
+# Coordinates are figure units.
 focuses = [
  ('focus-rj45.svg', 'Eight RJ45 motor ports', 'CH1–4 above • CH5–8 below',
   [(x,580,250,338) for x in (38,328,619,909)]+[(x,963,250,338) for x in (42,332,623,913)],
   'STEP / DIR signals to external drivers. Not Ethernet.'),
  ('focus-db37.svg', 'DB37 motor output', 'Same eight channels • Single-ended signals',
-  [(52,1342,1096,180)], 'Alternative motor-signal connection; not extra axes.'),
+  [(50,1338,1102,208)], 'Alternative motor-signal connection; not extra axes.'),
  ('focus-drivers.svg', 'Four replaceable driver ICs', 'U1 · U2 · U3 · U4',
   [(x,211,164,330) for x in (64,263,468,670)],
   'Two axes per IC • AM26C31IN / AM26C31INE4, PDIP-16.'),
  ('focus-terminal.svg', 'Nine screw terminals', 'J5 • Power, controls and triggers',
-  [(975,79,222,500)], '12 V input, logic output, relay, switch, E-stop and GND.'),
+  [(1068,74,128,510)], '12 V input, logic output, relay, switch, E-stop and GND.'),
 ]
 for name,title,sub,regions,note in focuses:
- parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1070" viewBox="0 0 700 1070" role="img"><title>{escape(title)}</title><desc>{escape(sub)}. Original components remain visible while surrounding board is faded white.</desc><rect width="700" height="1070" fill="white"/>',
+ parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1070" viewBox="0 0 700 1070" role="img"><title>{escape(title)}</title><desc>{escape(sub)}. The rest of the board is faded.</desc><rect width="700" height="1070" fill="white"/>',
   f'<text x="30" y="48" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="700" fill="{INK}">{escape(title)}</text>',
   f'<text x="30" y="82" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="{MUTED}">{escape(sub)}</text>',
-  '<svg x="25" y="115" width="650" height="826" viewBox="0 0 1200 1525">',
-  '<defs><mask id="context-wash"><rect width="1200" height="1525" fill="white"/>']
+  '<svg x="25" y="115" width="650" height="826" viewBox="-30 -5 1240 1555">',
+  '<defs><mask id="context-wash"><rect x="-40" y="-20" width="1280" height="1600" fill="white"/>']
  for x,y,w,h in regions:
   parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="black"/>')
- parts += ['</mask></defs>',f'<image width="{W}" height="{H}" href="data:image/png;base64,{DATA}"/>',
-  '<rect width="1200" height="1525" fill="white" opacity="0.30" mask="url(#context-wash)"/>']
+ parts += ['</mask></defs>',f'<image x="-40" y="-20" width="1280" height="1600" href="{data(TOP,1700)}"/>',
+  '<rect x="-40" y="-20" width="1280" height="1600" fill="white" opacity="0.55" mask="url(#context-wash)"/>']
  for x,y,w,h in regions:
-  parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="none" stroke="{BLUE}" stroke-width="2"/>')
+  parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="none" stroke="{BLUE}" stroke-width="5"/>')
  parts += ['</svg>',f'<text x="30" y="985" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="{INK}">{escape(note)}</text>',
-  f'<text x="30" y="1037" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="{MUTED}">Rev 3 board layout drawing • Parts are not shown.</text></svg>']
+  f'<text x="30" y="1037" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="{MUTED}">Rev 3 • CAD view of the assembled board.</text></svg>']
  (OUT/name).write_text(''.join(parts)+'\n')
-print('Built 15 SVG figures; original source image remains unchanged.')
+print('Built 15 SVG figures.')
 
 # Mobile viewport crops keep the same source coordinates and annotations.
 import re
 mobile_regions = {
- 'board-tour': [(15,115,655,825)],
+ 'board-tour': [(2,113,680,832)],
  'led-map': [(180,98,525,140),(470,250,225,230),(20,480,685,220),(20,700,685,240)],
  'control-terminal': [(100,135,610,580)],
  'driver-map': [(170,110,522,575),(692,110,522,575)],
  'rj45-pinout': [(25,140,460,455)],
- 'db37-pinout': [(75,120,1250,230)],
- 'camera-contacts': [(20,135,595,345)],
+ 'db37-pinout': [(75,112,1250,228)],
+ 'camera-contacts': [(25,140,580,340)],
 }
 for name, boxes in mobile_regions.items():
     original = (OUT / (name + '.svg')).read_text()

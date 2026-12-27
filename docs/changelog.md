@@ -8,7 +8,7 @@ description: What changed from DMC Lite Shield V1 to Rev 3 — differential moto
 !!! note "Status: December 2026"
     No Rev 3 board has been bench-tested yet. Small details can still change.
 
-[![Rev 3 J5 screw terminal at the right edge of the board.](assets/images/j5-3d.png)](assets/images/j5-3d.png)
+[![Rev 3 J5 screw terminal at the right edge of the board.](assets/images/board-j5.webp)](assets/images/board-j5.webp)
 
 | Feature | V1 | Rev 3 |
 |---|---|---|
