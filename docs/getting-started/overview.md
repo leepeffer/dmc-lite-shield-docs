@@ -29,4 +29,4 @@ Check your [equipment list](prerequisites.md) and confirm that the board says **
 
 Wires enter the `J5` screw terminal from the right edge:
 
-[![3D view of the J5 screw terminal, next to motor port CH4.](../assets/images/j5-3d.png)](../assets/images/j5-3d.png)
+[![3D view of the J5 screw terminal, next to motor port CH4.](../assets/images/board-j5.webp)](../assets/images/board-j5.webp)

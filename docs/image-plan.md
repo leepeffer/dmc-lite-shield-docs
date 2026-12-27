@@ -1,7 +1,6 @@
 # Illustration Sources
 
-- **Board views (`board-top-source.png`):** Drawn from the Rev 3 board file (v23, 22 December 2026). They show pads and printed text, not fitted parts.
-- **3D terminal view (`j5-3d.png`):** From the Rev 3 Fusion model.
+- **Board views (`board-*.webp`):** Views of the assembled Rev 3 board in Fusion (3D PCB v13, board v23, December 2026). The relay, `J5`, and DB37 contact colors are corrected to agree with the real parts.
 - **`rev-2-*` images:** For the first five boards only. The script does not rebuild them.
 
 ## Reading the diagrams
@@ -12,8 +11,9 @@
 
 ## Rebuilding the figures
 
-From the repository root:
+Run `tools/capture_board_fusion.py` in Fusion. Then, from the repository root:
 
 ```bash
-python3 tools/build_guide_figures.py
+uv run --with pillow --with numpy --with scipy python tools/prepare_board_images.py CAPTURE_DIR
+uv run --with pillow python tools/build_guide_figures.py
 ```
