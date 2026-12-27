@@ -1,37 +1,28 @@
-# Illustration sources and remaining views
+# Illustration Sources
 
-The guide now includes four faded-context component views (RJ45 ports, DB37, driver ICs and J5), a board tour, LED map, J5 close-up, driver-service map, RJ45 and DB37 function maps, camera contacts, trigger wiring, E-stop states, firmware workflow and system connections. A three-quarter CAD view is included in [first setup](getting-started/overview.md).
+This page documents how the diagrams in this manual are generated and maintained.
 
-## What the images show
+## Sources
 
-- **Top view:** supplied by Lee on October 20, 2026, from Fusion's V2 DIP board. Its source pixels are retained unchanged in `assets/images/board-top-source.png`.
-- **Three-quarter view:** captured directly from the open `dmc_lite_shield-DIP-v2` Fusion document on October 20, 2026. Source retained in `assets/images/board-isometric.png`.
-- **Callouts:** SVG overlays and view crops retain the CAD image geometry. Numbering and component references were checked against the archived V2 board and pin map.
-- **Wiring/workflow diagrams:** explanatory vector drawings, not software screenshots or physical connector mating-face drawings.
+- **Top view (`assets/images/board-top-source.png`):** Exported from Fusion (`V2 DIP` board). All annotated board maps and faded-context focus views overlay SVG callouts directly on these pixels.
+- **3D view (`assets/images/board-isometric.png`):** Captured from Fusion's `dmc_lite_shield-DIP-v2` model.
+- **Wiring & workflow diagrams:** Explanatory vector SVGs (`system-connections.svg`, `rj45-pinout.svg`, `db37-pinout.svg`, `trigger-wiring.svg`, `estop-states.svg`, `flashing-workflow.svg`).
 
-The source model is not an assembled-board photograph. Generic component models, colors and socket/IC appearances do not prove installed parts or LED illumination. The diagrams describe the circuit; physical operation still needs testing. Click any figure to open its full-resolution SVG.
+Click any diagram in the manual to open its full-resolution image.
 
-## Reading the annotations
+## Reading the diagrams
 
-J5 is shown in the same top-view orientation as the board: **pin 7 at the top, pin 1 at the bottom**. The printed `RELAY+` / `RELAY−` labels describe two floating contacts; they are not powered outputs. Driver pin 1 is the upper-left socket contact in this top view. Check the real PCB mark before inserting an IC.
+- **`J5` orientation:** Shown top-to-bottom as **pin 7 (top) down to pin 1 (bottom)**. `RELAY+` / `RELAY−` are voltage-free floating contacts.
+- **Driver pin 1:** Upper-left socket corner in top-view diagrams (always verify against the physical PCB notch).
+- **RJ45, DB37, and `J6`:** Logical pin/pad maps—verify connector orientation or plug continuity before wiring.
+- **Mobile views:** Wide diagrams automatically switch to cropped detail views plus HTML tables on small screens, with a link to the full SVG.
 
-RJ45 and DB37 images give logical pin assignments, without asserting a mating-face numbering convention. J6 shows PCB contact functions only; tip/ring/sleeve remains unverified. LED rings are position markers, not simulated illumination. In the four component-focus views, a white SVG overlay fades the surrounding board while the selected component regions retain their original pixels; no hardware geometry is regenerated.
+## Rebuilding the SVG figures
 
-## Still to capture or verify
+From the repository root, run:
 
-| View | Needed evidence |
-|---|---|
-| RJ45 and DB37 numbered mating faces | Connector drawing plus physical orientation check |
-| Camera cable tip/ring/sleeve | Continuity measurements and a named camera cable |
-| Actual assembled-board photograph | Received hardware; visible revision and installed IC orientation |
-| Finder / File Explorer sketch location | Platform-specific screenshots from the installed release |
-| Arduino upload dialogs | M7/M4 target settings and actual successful uploads |
-| Dragonframe trigger controls | Connected V2 and confirmed LOG1/LOG2/input mapping |
+```bash
+python3 tools/build_guide_figures.py
+```
 
-## Rebuilding vector figures
-
-From the repository root, run `python3 tools/build_guide_figures.py`. This regenerates the fifteen annotated and explanatory SVG figures from the preserved source screenshot. The three-quarter view wrapper is a separate static SVG. Review changed arrows against the CAD before publication; never infer a pinout from an attractive illustration.
-
-## Phone layouts
-
-Wide figures have mobile alternatives: cropped views plus normal HTML captions and tables. They preserve the same image coordinates and component markers. `build_guide_figures.py` also regenerates these detail views. Full diagrams remain available through a link; desktop readers retain the original figures.
+This regenerates the annotated desktop and mobile SVG figures from the source board image.

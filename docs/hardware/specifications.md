@@ -1,23 +1,24 @@
-# Hardware at a glance
+# Specifications
 
-Applies to the October 16, 2026 **V2 socketed DIP** design.
+Applies to the **V2 socketed DIP** DMC Lite Shield.
 
-| Feature | Interface |
+| Feature | Details |
 |---|---|
 | Host board | Arduino GIGA R1 WiFi |
-| Motion channels | 8 STEP/DIR channels |
-| RJ45 outputs | Complementary STEP+/STEP− and DIR+/DIR−, 5 V line-driver supply |
-| DB37 outputs | Single-ended positive STEP/DIR signals for the same eight channels |
-| Replaceable line drivers | Four TI AM26C31INE4, 16-pin PDIP; two axes per IC |
-| Control terminal | J5: GND, LOG2, relay contacts, SWITCH, E-stop, GND |
-| Camera interface | J6 2.5 mm jack; separate meter and shutter contact closures |
-| Shield power | GIGA power rails; no motor-power output |
-| Indicators | Power, eight STEP activity lights, relay drive, LOG2, switch and E-stop input |
+| Motion channels | 8 STEP/DIR axes *(up to 50 kHz sketch STEP rate)* |
+| RJ45 outputs (8×) | Differential 5 V `STEP+`/`STEP−` and `DIR+`/`DIR−` |
+| DB37 output (1×) | Single-ended 5 V `STEP+` and `DIR+` (same 8 channels) |
+| Line-driver ICs | 4× socketed TI `AM26C31INE4` / `AM26C31IN` (16-pin PDIP, 2 axes per chip) |
+| Control terminal (`J5`) | GND, `LOG2`, dry-contact relay (`LOG1`), `SWITCH`, E-stop, GND |
+| Camera jack (`J6`) | 2.5 mm (`SJ-2523-SMT-TR`), isolated meter and shutter contacts |
+| Power | Powered from GIGA rails; **no motor-power output** |
+| Status LEDs | Power, 8× STEP activity, Relay (`LOG1`), `LOG2`, `SWITCH`, E-stop |
 
-“5 V” describes the output stage supply, not a guaranteed unloaded-to-loaded voltage at every receiver. LOG2 includes a 1 kΩ series resistor; receiver loading matters. GIGA GPIO itself operates at 3.3 V.
+## Good to know
 
-The accessory +5 V pins have no published qualified load budget. Do not power motors or unspecified accessories from them, or back-feed them from another supply. Relay contact load ratings, cable-length limits, board temperature limits and complete-system performance are not yet qualified for this prototype.
+- **Logic levels:** Line drivers and `LOG2` run from a 5 V supply (`LOG2` has a 1 kΩ series resistor); GIGA GPIO pins are 3.3 V.
+- **+5 V accessory pins:** Available on RJ45 and DB37 for light signaling accessories only—never use them to power motors or back-feed voltage into the shield.
+- **Controller scope:** Supports 8 STEP/DIR axes. Does **not** include crane virtualization or physical DMX output.
+- **Firmware options:** `SWITCH` and E-stop must be enabled in firmware (already enabled in our [preconfigured V2 ZIPs](../setup/firmware.md#ready-to-upload-v2-sketches)).
 
-The dmc-lite system supports eight axes, without DMC crane virtualization or a DMX output port. The Dragonframe manual lists a 50 kHz maximum STEP rate for the sketch; this is not a measured signal-integrity rating for the shield/cable/receiver combination. See [references](../references.md).
-
-All connector assignments are in [wiring](wiring.md). Firmware support is separate from electrical connectivity: SWITCH and E-stop require configuration.
+See [Wiring & Connections](wiring.md) for all pinouts.

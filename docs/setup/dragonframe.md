@@ -1,31 +1,35 @@
-# Connect Dragonframe and test an axis
+# 3. First Motor Movement
 
-These steps follow the README supplied with Dragonframe 2026 dmc-lite. First complete [firmware installation](firmware.md) and check your [wiring](../hardware/wiring.md).
+Complete [Connect Hardware](../getting-started/overview.md) and [Flash Arduino](firmware.md) before starting here.
 
-## Establish the connection
+## Connect to Dragonframe
 
-1. Connect the GIGA to the computer by USB. Start Dragonframe and open or create a scene.
-2. Open **Scene → Connections…**.
-3. Choose **Add Connection**, then **dmc-lite** as the device type.
-4. Assign **ArcMoco #1** (or another unused ArcMoco slot).
-5. Select the GIGA's serial port and click **Connect**. Close Arduino Serial Monitor if it is holding that port.
+1. Plug the GIGA into your computer via USB-C and open a scene in Dragonframe. *(Close Arduino Serial Monitor first so the port isn't busy.)*
+2. Go to **Scene → Connections…**
+3. Click **Add Connection** and choose **dmc-lite**.
+4. Assign **ArcMoco #1** (or any unused ArcMoco slot).
+5. Pick the GIGA's serial port and click **Connect**.
 
-> **Image placeholder — connection dialog:** actual dmc-lite device, ArcMoco assignment and serial-port selector, with personal device details cropped where appropriate.
+If it won't connect, check that you used a USB **data** cable, picked the right port, closed Serial Monitor, and uploaded **both** `dmc_m7` and `dmc_m4`.
 
-If connection fails, verify both core uploads, USB data cable and port selection. Avoid changing baud-rate guesses or opening a serial terminal during a Dragonframe connection.
+## Configure and jog one axis
 
-## Set up one channel
+1. Open the **Arc Motion Control** workspace and assign an axis to your `dmc-lite` controller and channel (`RJ45_1` = channel 1 through `RJ45_8` = channel 8; DB37 mirrors the same channels).
+2. Set your axis **scale** from your motor steps, driver microstepping, and gearing:
 
-In the Arc motion-control workspace, assign an axis to the connected controller and the desired physical channel. RJ45_1 is channel 1, through RJ45_8 for channel 8; DB37 mirrors those same channels. UI numbering should be confirmed with a short test move, one axis at a time.
+    > **Example:** A 200-step motor at 16 microsteps = **3,200 pulses/rev**. With a 2:1 gear reduction, one output revolution = **6,400 pulses**. For linear axes, divide by travel per output revolution.
 
-Set scale from the motor's steps per revolution, the external driver's microstepping and the transmission ratio. For example, a 200-step motor at 16 microsteps gives **3,200 command pulses per motor revolution**. With a 2:1 reduction, one output revolution needs **6,400 pulses**. Use the units requested by the axis setup; for a linear axis also include travel per output revolution.
+3. Start with **low speed and acceleration** and test a short move.
+4. Measure the move and fine-tune scale and direction.
 
-Start with low speed and acceleration, measure a short commanded move and correct scale/direction before extending travel. Reverse an axis through its direction setting; **do not swap STEP and DIR wires**. Test stop behavior before normal movement. The [Motion Control chapter](../references.md) explains axis setup, curves and calibration.
+!!! tip "Reversing direction"
+    Always reverse an axis in Dragonframe's axis settings—**never swap `STEP` and `DIR` wires**.
 
-## Add other functions
+## Next steps
 
-- [Triggers](triggers.md): assign relay, logic-output and switch-input behavior in Scene → Triggers.
-- [E-stop](estop.md): enable and test the firmware input separately.
-- [Camera wiring](../hardware/wiring.md#j6-camera-remote-release): verify the remote-release cable and camera settings. Availability of the manual's Meter/Shutter test buttons on this dmc-lite setup has not yet been confirmed.
+- **[E-Stop Setup](estop.md)** — Enable and test your stop switch before normal shoots.
+- **[Triggers, Switches & Relay](triggers.md)** — Configure pushbuttons, relay outputs, and logic triggers in **Scene → Triggers**.
+- **[Camera Remote Release](../hardware/wiring.md#j6-camera-remote-release)** — Verify your camera cable before plugging into `J6`.
 
-Eight STEP/DIR axes are available. The dmc-lite implementation does not provide crane virtualization or a DMX output connector. Programming an event in Dragonframe's DMX workspace does not add physical DMX output to this shield.
+!!! note "Controller limits"
+    `dmc-lite` supports **8 STEP/DIR axes**. It does not include DMC crane virtualization or a physical DMX output port.

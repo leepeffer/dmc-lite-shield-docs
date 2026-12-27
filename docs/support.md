@@ -1,17 +1,15 @@
 # Support
 
-For board, ordering or service questions, use the contact information supplied with your order or visit [dmclite.com](https://www.dmclite.com). Warranty, returns and repair terms are those confirmed by your seller; this manual does not establish them.
+- **Board, order, or repair questions:** Use the contact info on your order or visit [dmclite.com](https://www.dmclite.com).
+- **Documentation fixes:** [Open an issue on GitHub](https://github.com/leepeffer/dmc-lite-shield-docs/issues) *(please don't include private order info)*.
+- **Software & camera help:** [Dragonframe Support](https://www.dragonframe.com/support/)
+- **Arduino GIGA help:** [Arduino GIGA R1 WiFi Docs](https://docs.arduino.cc/hardware/giga-r1-wifi/)
 
-For a documentation error, [open an issue](https://github.com/leepeffer/dmc-lite-shield-docs/issues). Include the page and proposed correction. Do not post private order details in a public issue.
+## What to include when asking for help
 
-## Useful information to send
+Sending these details upfront saves a lot of back-and-forth:
 
-- Board revision and clear photographs of the board and wiring.
-- Dragonframe version, operating system and GIGA firmware source/configuration.
-- External driver model, motor supply and affected channel.
-- What you commanded, what happened, LED behavior and any error message.
-- Tests already performed, with power and wiring conditions noted.
-
-Stop powering damaged equipment until the cause has been checked. See [troubleshooting](troubleshooting.md) and [driver replacement](hardware/driver-replacement.md).
-
-For software and camera help, use [Dragonframe support](https://www.dragonframe.com/support/). For the host board, use [Arduino GIGA documentation](https://docs.arduino.cc/hardware/giga-r1-wifi/).
+- **Board revision** (e.g., V2 DIP, and whether it's one of the first five boards) plus clear photos of your board and wiring
+- **Software & firmware:** Dragonframe version, OS, and which firmware ZIP or `config.h` settings you flashed
+- **Hardware:** External motor driver model, motor power supply, and affected channel(s)
+- **Symptoms:** What you commanded, what happened, which LEDs lit up, and any error messages

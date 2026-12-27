@@ -1,7 +1,13 @@
-# Check your shipment
+# What's in the Box
 
-Use your order confirmation and packing list for the contents of your purchase. A standard contents list for the V2 production package has not yet been confirmed.
+Check your order confirmation or packing list for exact package contents.
 
-Before installation, identify the board revision, inspect the headers and connectors, and check that each fitted driver is seated squarely. Photograph any shipping damage before applying power.
+Before powering up:
 
-Do not assume the package includes a GIGA, flashed firmware, motors, external drivers, power supplies, cables or mounting hardware unless your order lists them. See [equipment required](prerequisites.md).
+- Confirm your board is the **V2 socketed DIP** revision.
+- Inspect all headers and connectors for bent pins or shipping damage.
+- Check that all four socketed driver ICs (`U1`, `U2`, `U5`, `U6`) are seated squarely.
+- Photograph any damage before applying power.
+
+!!! note "Typically sold separately"
+    Unless listed on your order, the shield does not include an Arduino GIGA R1 WiFi, motor drivers, motors, power supplies, cables, or mounting hardware. See [Prerequisites](prerequisites.md).

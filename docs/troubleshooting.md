@@ -1,24 +1,26 @@
 # Troubleshooting
 
-Disconnect power immediately if you see smoke, smell overheating or find a hot/damaged component. Identify the wiring fault before fitting replacement parts.
+!!! danger "Stop immediately if anything overheats or smells burnt"
+    Unplug USB and motor power right away. Find and fix the wiring fault before replacing any chip or powering back up.
 
 | Symptom | Check first | Next step |
 |---|---|---|
-| No power light | GIGA supply, USB cable, header alignment | Disconnect power before inspecting or reseating the shield |
-| Power light on, no Dragonframe connection | Data-capable USB cable, correct serial port, other apps using port | Confirm both dmc-lite cores and [connection settings](setup/dragonframe.md) |
-| STEP light active, motor still | External driver supply, enable, motor wiring and channel assignment | Check receiver compatibility and signal cable; LED is not motion feedback |
-| No STEP light during jog | Correct controller/channel, stop state, firmware | Test one axis; if needed inspect STEP pulses with suitable equipment |
-| Wrong direction | Axis direction setting | Change software direction; never swap STEP and DIR |
-| Wrong distance | Microsteps, gearing and axis units | Measure a short move and recalibrate scale |
-| Missed steps or rough motion | Acceleration, speed, motor current, load and binding | Reduce speed; check receiver wiring, supply and cooling |
-| Two channels faulty | Shared U1/U2/U5/U6 and common cabling/power | Use the [driver map](hardware/driver-replacement.md); rule out wiring before replacing an IC |
-| D26 on, device not triggered | Relay contact continuity and receiver wiring | D26 indicates coil drive only; check the selected event and hold time |
-| D27 on, no logic response | LOG2/GND wiring, receiver threshold and load | Measure the terminal; its series resistor can reduce loaded voltage |
-| D28 changes, no button action | D49 option enabled and uploaded | Check Scene → Triggers input/action assignment |
-| Red E-stop LED behaves “backwards” | Normally-open versus normally-closed firmware | Read the [E-stop state table](setup/estop.md); LED shows contact grounding |
-| E-stop does not inhibit motion | D48 option, firmware mode, wiring | Disable motor power; verify open, closed and disconnected states |
-| Camera does not release | Camera-specific cable, remote settings, contact mapping | Verify continuity unpowered; J6 pad numbers are not plug pin names |
+| **No green power LED (`D11`)** | USB cable, GIGA power, shield header alignment | Power off and inspect/reseat the shield on the GIGA |
+| **Power LED on, Dragonframe won't connect** | USB **data** cable, correct port, Serial Monitor closed | Confirm **both** `dmc_m7` and `dmc_m4` were uploaded ([Flash Arduino](setup/firmware.md)) |
+| **Blue STEP LED lights, motor doesn't move** | Motor power supply, driver enable pin, motor wiring, channel number | Verify signal cable pinout and driver input compatibility |
+| **No STEP LED when jogging** | Controller/channel assignment, active E-stop, firmware | If you have one of the first 5 boards, check you flashed the [swapped-pinout ZIP](setup/firmware.md#first-five-v2-boards-swapped-pinouts) |
+| **Motor spins backwards** | Dragonframe axis direction setting | Flip direction in software—**never swap `STEP` and `DIR` wires** |
+| **Motor moves wrong distance** | Driver microstepping, gear ratio, axis units | Measure a short move and recalculate scale ([First Motor Movement](setup/dragonframe.md)) |
+| **Missed steps / rough motion** | Speed, acceleration, motor current, mechanical binding | Lower speed/accel; check power supply and driver wiring |
+| **Pair of channels dead (1&2, 3&4, 5&6, or 7&8)** | Shared line-driver IC (`U1`, `U2`, `U5`, `U6`) or cable fault | Check cables first, then see [Replacing a Driver](hardware/driver-replacement.md) |
+| **`D26` lights, relay device doesn't trigger** | Continuity across `J5` pins 3 & 4, event/hold duration | Relay supplies no voltage—confirm the receiver expects a dry contact |
+| **`D27` lights, `LOG2` device doesn't respond** | `J5` pin 2 + GND wiring, receiver input threshold | `LOG2` has a 1 kΩ series resistor; heavy loads pull its voltage down |
+| **`D28` lights, pushbutton does nothing** | `LOGIC_SWITCH_PIN` enabled in firmware (`D49`, or `D48` on first 5 boards) | Check input action in Dragonframe **Scene → Triggers** |
+| **Red E-stop LED (`D1`) looks "backwards"** | Normally-open vs. normally-closed E-stop wiring | With NC wiring, `D1` is **on** normally and turns **off** when stopped ([E-Stop Setup](setup/estop.md)) |
+| **E-stop doesn't stop motion** | `KILL_SWITCH_PIN` / `KILL_SWITCH_NORMALLY_CLOSED` setting & `dmc_m7` upload | Keep motor power off until open and closed states both work |
+| **Camera doesn't trigger via `J6`** | Camera remote settings and cable continuity | Verify tip/ring/sleeve continuity with power off ([Camera Wiring](hardware/wiring.md#j6-camera-remote-release)) |
 
-A multimeter can check continuity with power off and static voltages, but cannot reliably characterize short STEP pulses or timing. Use suitable test equipment or seek assistance for signal diagnosis. Do not ground a differential negative output while testing.
+!!! tip "Testing with a multimeter"
+    A multimeter is great for power-off continuity and steady voltages, but it won't reliably read brief STEP pulses. Never short `STEP−` or `DIR−` to ground while probing.
 
-For [support](support.md), record the board revision, firmware configuration, Dragonframe version, external driver model, affected channel and exact symptoms. Clear photos of wiring and IC orientation help.
+Still stuck? Check [Support](support.md) for what details to send so we can help fast.
