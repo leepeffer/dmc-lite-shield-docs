@@ -9,7 +9,7 @@
 
 Sending these details upfront saves a lot of back-and-forth:
 
-- **Board revision** (e.g., V2 DIP, and whether it's one of the first five boards) plus clear photos of your board and wiring
+- **Board revision** (printed at the top edge, e.g. `DMC Lite · Rev 3`) plus clear photos of your board and wiring
 - **Software & firmware:** Dragonframe version, OS, and which firmware ZIP or `config.h` settings you flashed
-- **Hardware:** External motor driver model, motor power supply, and affected channel(s)
+- **Hardware:** External motor driver model, motor power supply, 12 V supply (if used), and affected channel(s)
 - **Symptoms:** What you commanded, what happened, which LEDs lit up, and any error messages

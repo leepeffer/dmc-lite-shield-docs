@@ -12,7 +12,7 @@ The **Arduino GIGA R1 WiFi** runs Dragonframe's **`dmc-lite`** firmware—not th
 
 <div class="guide-mobile" markdown>
 
-1. **Get sketches:** Download a preconfigured V2 ZIP below, or copy `dmc/` from Dragonframe.
+1. **Get sketches:** Download a preconfigured ZIP below, or copy `dmc/` from Dragonframe.
 2. **Upload M7:** Open `dmc_m7.ino` → **Main core** → **1.5MB M7 + 0.5MB M4** → **Upload**.
 3. **Upload M4:** Open `dmc_m4.ino` → **M4 Co-processor** → **1.5MB M7 + 0.5MB M4** → **Upload**.
 4. **Connect:** Open Dragonframe → **Scene → Connections → dmc-lite**.
@@ -21,27 +21,18 @@ The **Arduino GIGA R1 WiFi** runs Dragonframe's **`dmc-lite`** firmware—not th
 
 </div>
 
-## Option A: Preconfigured V2 downloads { #ready-to-upload-v2-sketches }
+## Option A: Preconfigured downloads { #ready-to-upload-sketches }
 
-The fastest way to get started. Each ZIP includes matched `dmc_m7` and `dmc_m4` folders with E-stop and the external `SWITCH` button already enabled—no code edits needed. For **V2 socketed DIP + GIGA R1 only** *(not V1)*.
+The fastest way to start. Each ZIP has matched `dmc_m7` and `dmc_m4` folders with E-stop and the external `SWITCH` button already on. No code edits are necessary. Use them only on boards marked **Rev 3**.
 
-### First five V2 boards (swapped pinouts) { #first-five-v2-boards-swapped-pinouts }
-
-!!! warning "Only for the first five V2 boards"
-    The first five V2 boards have swapped Arduino header pinouts and **must** use this package. External wiring (RJ45, DB37, J5, J6) is unchanged. Do not use standard-pin downloads or manual pin edits on these boards—and do not use this package on standard V2 or V1 boards.
-
-- **[Download: First five V2 boards — normally-open E-stop (ZIP)](../downloads/dmc-lite-v2-first-five-swapped-pinouts-2026-11-09-normally-open.zip)**
-- Corrects all 8 STEP/DIR pairs, camera, relay/LOG2, E-stop (`D49`), and `SWITCH` (`D48`).
-- Upload **both** `dmc_m7` and `dmc_m4` (M7 alone won't fix motor pins), then **unplug all power (including USB)** and reconnect before testing. See `START-HERE.txt` inside the ZIP and the [pin mapping table](../hardware/wiring.md#giga-signals-for-firmware-configuration).
-
-### Standard V2 boards
-
-Pick the ZIP that matches your E-stop switch wiring (E-stop on `D48`, `SWITCH` on `D49`):
+Choose the ZIP that matches your E-stop contact:
 
 | Download | E-stop behavior |
 |---|---|
-| [Normally-open E-stop (ZIP)](../downloads/dmc-lite-v2-2026-11-05-normally-open.zip) | Contact **closes** to stop |
-| [Normally-closed E-stop (ZIP)](../downloads/dmc-lite-v2-2026-11-05-normally-closed.zip) | Contact **opens** to stop *(unwired = stays stopped)* |
+| [Normally-open E-stop (ZIP)](../downloads/dmc-lite-rev-3-2026-12-27-normally-open.zip) | Contact **closes** to stop |
+| [Normally-closed E-stop (ZIP)](../downloads/dmc-lite-rev-3-2026-12-27-normally-closed.zip) | Contact **opens** to stop *(unwired = stays stopped)* |
+
+These ZIPs use the Dragonframe 2026 sketches. To use the sketches from a newer Dragonframe version, follow [Option B](#input-settings).
 
 Extract the ZIP while keeping its folder structure intact, then follow the upload steps below.
 
@@ -73,9 +64,9 @@ Once both uploads succeed, close Serial Monitor and follow [First Motor Movement
 
 ---
 
-## Option B: Use Dragonframe's built-in sketches { #v2-input-and-output-settings }
+## Option B: Use Dragonframe's built-in sketches { #input-settings }
 
-Prefer to configure Dragonframe's bundled sketches yourself? *(Standard V2 pin mapping only—not for the first five boards.)*
+Dragonframe's own sketch works with this shield **without changes** for motors, camera, relay, and logic output. Edit it only to turn on E-stop or the `SWITCH` button.
 
 ### 1. Copy the `dmc` folder from Dragonframe
 
@@ -84,9 +75,9 @@ Copy the **entire** `dmc` folder (not just the `.ino` files) to a writable locat
 === "macOS"
     In Finder, press **Shift–Command–G** and open:
     ```text
-    /Applications/Dragonframe 2026/Resources/Arc Motion Control/dmc/
+    /Applications/Dragonframe 2027/Resources/Arc Motion Control/dmc/
     ```
-    *(Adjust `Dragonframe 2026` if your installed version folder has a different name.)*
+    *(Adjust `Dragonframe 2027` if your installed version folder has a different name.)*
 
 === "Windows"
     Open your Dragonframe installation folder (right-click the shortcut → **Properties → Open File Location**), then navigate to:
@@ -101,24 +92,24 @@ Copy the **entire** `dmc` folder (not just the `.ino` files) to a writable locat
     ```
     *(Search for `dmc_m7.ino` if you aren't sure where the package installed.)*
 
-### 2. Enable V2 inputs in `config.h`
+### 2. Turn on inputs in `config.h` (optional)
 
 Open `dmc_m7/dmc_m7.ino` in Arduino IDE, switch to the **`config.h`** tab, and locate `#ifdef ARDUINO_ARCH_MBED_GIGA` *(do not edit the Portenta section)*.
 
 Uncomment (remove `//` from) the inputs you plan to use:
 
 ```cpp
-#define KILL_SWITCH_PIN D48     // E-stop (J5 pin 6 to GND)
-#define LOGIC_SWITCH_PIN D49    // External button (J5 pin 5 to GND)
+#define KILL_SWITCH_PIN D48     // E-stop (J5 pin 8 to pin 9)
+#define LOGIC_SWITCH_PIN D49    // External button (J5 pin 7 to pin 9)
 ```
 
-If your E-stop switch is **normally closed** (Dragonframe 2026 sketches), also uncomment:
+If your E-stop switch is **normally closed**, also uncomment:
 
 ```cpp
 #define KILL_SWITCH_NORMALLY_CLOSED 1
 ```
 
-Leave all other standard V2 pins untouched—**relay (`LOGIC_OUT_0 D40`), `LOG2` (`LOGIC_OUT_1 D41`), differential outputs, LEDs, and camera (`D52`/`D53`) work out of the box** with no M4 edits.
+Do not change other pins. The M4 sketch needs no edits. See the [full pin table](../hardware/wiring.md#giga-signals-for-firmware-configuration).
 
 Save and upload both cores using the [upload steps above](#upload-both-cores-in-arduino-ide). *(If matching M4 firmware is already installed, changing only `config.h` only requires re-uploading M7.)*
 

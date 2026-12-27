@@ -1,7 +1,7 @@
 # Wiring & Connections
 
 !!! danger "Power off before wiring"
-    Disconnect USB and motor power before plugging or unplugging cables. Pin numbers below are **connector pin numbers**—confirm pin 1 on your connector datasheet or with a continuity test before powering up.
+    Disconnect USB, 12 V, and motor power before plugging or unplugging cables. Pin numbers below are **connector pin numbers**—confirm pin 1 on your connector datasheet or with a continuity test before powering up.
 
 <div class="guide-desktop" markdown>
 
@@ -14,8 +14,8 @@
 ![Board connector overview](../assets/images/board-tour-detail-1.svg)
 
 1. **Camera (`J6`):** Meter & shutter contacts.
-2. **Drivers (`U1`/`U2`/`U5`/`U6`):** 2 axes per IC.
-3. **Controls (`J5`):** Relay, `LOG2`, `SWITCH`, E-stop.
+2. **Drivers (`U1`–`U4`):** 2 axes per IC.
+3. **Controls (`J5`):** 12 V input, logic output, relay, `SWITCH`, E-stop.
 4. **RJ45 (`1–8`):** Differential motor signals *(never Ethernet)*.
 5. **DB37:** Single-ended motor signals.
 6. **LEDs:** Power, STEP, and control status.
@@ -59,7 +59,7 @@ Twisted pairs: **1/2 (`STEP`)** and **3/6 (`DIR`)**. Never connect Ethernet or P
 
 !!! warning "Watch out for Ethernet and V1 cables"
     - **Never plug into Ethernet or PoE.**
-    - **Upgrading from V1?** Pins **2 and 6** changed from `GND` in V1 to active `STEP−` / `DIR−` outputs in V2. Reusing a V1 cable that grounds pins 2 or 6 can short the driver chip.
+    - **Upgrading from V1?** Pins **2 and 6** changed from `GND` in V1 to active `STEP−` / `DIR−` outputs. Reusing a V1 cable that grounds pins 2 or 6 can short the driver chip.
     - Use twisted pairs for **1/2** and **3/6**. For single-ended or optocoupled drivers, follow your driver's manual—do not ground `STEP−` or `DIR−`.
     - Avoid driving two receivers simultaneously on the same channel via RJ45 and DB37 without checking combined load.
 
@@ -104,11 +104,14 @@ Verify any legacy or Kuper adapter cable pin-by-pin before connecting.
 
 ---
 
-## J5: control terminal block
+## J5: screw terminal block { #j5-screw-terminal }
+
+!!! danger "Pin 1 is +12 V, not ground"
+    Pin 1 is a power input for a regulated 12 V DC supply. Use **pin 9** as the ground for `SWITCH` and E-stop, and **pin 3** for the logic output.
 
 <div class="guide-desktop" markdown>
 
-[![J5 screw terminal numbering top to bottom (7 down to 1).](../assets/images/control-terminal.svg)](../assets/images/control-terminal.svg)
+[![J5 screw terminals, top to bottom: 9 GND, 8 E-stop, 7 SWITCH, 6 relay out, 5 relay in, 4 logic output, 3 GND, 2 GND, 1 +12 V.](../assets/images/control-terminal.svg)](../assets/images/control-terminal.svg)
 
 </div>
 
@@ -116,23 +119,23 @@ Verify any legacy or Kuper adapter cable pin-by-pin before connecting.
 
 ![J5 terminal close-up](../assets/images/control-terminal-detail-1.svg)
 
-**Top to bottom on board:** `7` GND · `6` E-stop · `5` SWITCH · `4` RELAY− · `3` RELAY+ · `2` LOG2 · `1` GND.
-
 [Open full diagram](../assets/images/control-terminal.svg)
 
 </div>
 
 | Pin | Function | Connect to |
 |---:|---|---|
-| 1 | `GND` | Common ground |
-| 2 | `LOG2` | 5 V logic-trigger input *(with GND reference)* |
-| 3 | `RELAY+` (IN) | Dry-contact side A *(controlled by `LOG1`; no voltage supplied)* |
-| 4 | `RELAY−` (OUT) | Dry-contact side B *(controlled by `LOG1`; no voltage supplied)* |
-| 5 | `SWITCH` | Normally-open pushbutton to `GND` (pin 1 or 7) |
-| 6 | `E-stop` | Stop contact to `GND` (pin 1 or 7) |
-| 7 | `GND` | Common ground |
+| 1 | `+12V` | Positive of a regulated 12 V DC supply *(optional [power input](power.md))* |
+| 2 | `GND` | Negative of the 12 V supply |
+| 3 | `GND` | Ground for the logic output |
+| 4 | Logic output *(printed `LOG2` or `LOGIC 0`)* | 5 V logic-trigger input |
+| 5 | `RLY IN` | Relay dry contact, side A *(supplies no voltage)* |
+| 6 | `RLY OUT` | Relay dry contact, side B *(supplies no voltage)* |
+| 7 | `SWITCH` | Normally open pushbutton to `GND` (pin 9) |
+| 8 | `E-STOP` | Stop contact to `GND` (pin 9) |
+| 9 | `GND` | Ground for `SWITCH` and E-stop |
 
-Do not apply external voltage to `SWITCH` or `E-stop`. See [Triggers, Switches & Relay](../setup/triggers.md) and [E-Stop Setup](../setup/estop.md).
+All `GND` pins connect together. Do not apply external voltage to `SWITCH` or `E-STOP`. See [Triggers, Switches & Relay](../setup/triggers.md) and [E-Stop Setup](../setup/estop.md).
 
 ---
 
@@ -140,15 +143,17 @@ Do not apply external voltage to `SWITCH` or `E-stop`. See [Triggers, Switches &
 
 `J6` (`SJ-2523-SMT-TR`, 2.5 mm jack) provides isolated contact closures for a camera remote-release cable:
 
-| PCB pad | Function |
-|---:|---|
-| 1 | Camera common *(isolated from shield GND)* |
-| 2 | Shutter contact (to camera common) |
-| 3 | Meter / pre-shutter contact (to camera common) |
+| Plug contact | PCB pad | Function |
+|---|---:|---|
+| Tip | 2 | Shutter |
+| Ring | 3 | Meter / focus |
+| Sleeve | 1 | Camera common *(isolated from shield GND)* |
+
+The shield closes tip or ring to the sleeve. The same `T` / `R` / `S` legend is printed on the underside of the board.
 
 <div class="guide-desktop" markdown>
 
-[![Camera jack J6 location and PCB contact pads.](../assets/images/camera-contacts.svg)](../assets/images/camera-contacts.svg)
+[![Camera jack J6: tip is shutter, ring is meter/focus, sleeve is common.](../assets/images/camera-contacts.svg)](../assets/images/camera-contacts.svg)
 
 </div>
 
@@ -156,14 +161,12 @@ Do not apply external voltage to `SWITCH` or `E-stop`. See [Triggers, Switches &
 
 ![Camera jack close-up](../assets/images/camera-contacts-detail-1.svg)
 
-**PCB pads:** `1` common · `2` shutter · `3` meter/pre-shutter. Continuity-check your plug before wiring.
-
 [Open full diagram](../assets/images/camera-contacts.svg)
 
 </div>
 
-!!! warning "Verify cable tip/ring/sleeve before plugging in"
-    The table above lists **PCB pads**, not plug tip/ring/sleeve assignments. Continuity-check your camera cable against your camera's manual before use.
+!!! warning "Check your camera cable"
+    Cameras use different plugs and pin orders. Compare your cable with your camera manual before you connect it.
 
 `J6` triggers shutter/meter only—it does not carry live view or image data. Follow [Dragonframe's camera setup guide](https://www.dragonframe.com/camera-support/) for USB capture.
 
@@ -171,16 +174,16 @@ Do not apply external voltage to `SWITCH` or `E-stop`. See [Triggers, Switches &
 
 ## Arduino GIGA pin mapping { #giga-signals-for-firmware-configuration }
 
-The **first five V2 boards have swapped Arduino header pins** and need the [corrected batch firmware](../setup/firmware.md#first-five-v2-boards-swapped-pinouts). External connector wiring above is identical on all V2 boards.
+These pins match the unchanged Dragonframe `dmc-lite` sketch.
 
-| Function | Standard V2 | First five V2 boards (swapped) |
+| Function | GIGA pins | Name in the sketch |
 |---|---|---|
-| `STEP` 1–8 | `D22, D24, D26, D28, D30, D32, D34, D36` | `D23, D25, D27, D29, D31, D33, D35, D37` |
-| `DIR` 1–8 | `D23, D25, D27, D29, D31, D33, D35, D37` | `D22, D24, D26, D28, D30, D32, D34, D36` |
-| `LOG1` / relay | `D40` | `D41` |
-| `LOG2` | `D41` | `D40` |
-| E-stop input | `D48` | `D49` |
-| `SWITCH` input | `D49` | `D48` |
-| Camera meter / shutter | `D52` / `D53` | `D53` / `D52` |
+| `STEP` 1–8 | `D22, D24, D26, D28, D30, D32, D34, D36` | `PIN_STEP1`–`8` |
+| `DIR` 1–8 | `D23, D25, D27, D29, D31, D33, D35, D37` | `PIN_DIR1`–`8` |
+| Logic output | `D40` | `LOGIC_OUT_0` |
+| Relay | `D41` | `LOGIC_OUT_1` |
+| E-stop input | `D48` | `KILL_SWITCH_PIN` *(off by default)* |
+| `SWITCH` input | `D49` | `LOGIC_SWITCH_PIN` *(off by default)* |
+| Camera meter / shutter | `D52` / `D53` | `PIN_CAM_METER` / `PIN_CAM_SHUTTER` |
 
-Do not reuse V1 pin-swapped firmware on any V2 board.
+Do not use V1 pin-swapped firmware on this board.

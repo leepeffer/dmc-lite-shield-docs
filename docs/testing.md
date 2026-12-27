@@ -1,10 +1,10 @@
 # Board Testing
 
-Use this interactive checklist to verify a V2 socketed DIP board with your rig. Tick **Pass** or **Fail** as you go; leave untested items blank and add a note.
+Use this interactive checklist to test your board with your rig. Tick **Pass** or **Fail** as you go. Leave untested items blank and add a note.
 
 !!! warning "Before you start"
-    - **Check motor cables:** V2 RJ45 pins **2 and 6 are active outputs, not ground** ([Wiring & Connections](hardware/wiring.md)).
-    - **Firmware:** Download our [preconfigured V2 sketches](setup/firmware.md#ready-to-upload-v2-sketches). **First five V2 boards** must use the [swapped-pinout batch ZIP](setup/firmware.md#first-five-v2-boards-swapped-pinouts) and upload **both M7 and M4**.
+    - **Check motor cables:** RJ45 pins **2 and 6 are active outputs, not ground** ([Wiring & Connections](hardware/wiring.md)).
+    - **Firmware:** Upload **both** M7 and M4 ([Flash Arduino](setup/firmware.md)).
 
 <div id="board-checklist">
 <noscript>Enable JavaScript to save progress and download results. You can still print this page as a paper checklist.</noscript>
@@ -29,8 +29,9 @@ Use this interactive checklist to verify a V2 socketed DIP board with your rig. 
 <div class="test-row" data-test="s1-2"><p id="s1-2">All four driver chips are seated squarely and oriented correctly.</p><div class="test-options" role="group" aria-labelledby="s1-2"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
 <div class="test-row" data-test="s1-3"><p id="s1-3">Shield fits securely on the GIGA without forcing or touching other parts.</p><div class="test-options" role="group" aria-labelledby="s1-3"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
 <label class="test-notes">Notes (optional)<textarea data-field="notes-1" rows="2"></textarea></label></section>
-<section class="test-section"><h2 id="test-stage-2">2. Power & Dragonframe connection</h2><p>Keep motor power off. Flash both M7 and M4 with matching V2 firmware.</p>
+<section class="test-section"><h2 id="test-stage-2">2. Power & Dragonframe connection</h2><p>Keep motor power off. Flash both M7 and M4 with matching firmware.</p>
 <div class="test-row" data-test="s2-3"><p id="s2-3">Board powers up and connects to Dragonframe normally.</p><div class="test-options" role="group" aria-labelledby="s2-3"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
+<div class="test-row" data-test="rev3-12v"><p id="rev3-12v">Board runs from the 12 V input with USB connected (if used).</p><div class="test-options" role="group" aria-labelledby="rev3-12v"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
 <label class="test-notes">Notes (optional)<textarea data-field="notes-2" rows="2"></textarea></label></section>
 <section class="test-section"><h2 id="test-stage-3">3. E-stop & restart</h2><p>Test at low speed with clear travel and a physical motor-power cutoff nearby. The shield's E-stop does not cut motor power.</p>
 <div class="test-row" data-test="s3-1"><p id="s3-1">E-stop stops moving motors.</p><div class="test-options" role="group" aria-labelledby="s3-1"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
@@ -50,8 +51,8 @@ Use this interactive checklist to verify a V2 socketed DIP board with your rig. 
 <div class="test-row" data-test="s4-10"><p id="s4-10">DB37 output works (if used).</p><div class="test-options" role="group" aria-labelledby="s4-10"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
 <label class="test-notes">Notes (optional)<textarea data-field="notes-4" rows="2"></textarea></label></section>
 <section class="test-section"><h2 id="test-stage-5">5. Triggers & camera</h2><p>Test with your actual accessories—verify the accessory responds, not just the board LED.</p>
-<div class="test-row" data-test="s5-1"><p id="s5-1">LOG1 relay switches its connected accessory on and off.</p><div class="test-options" role="group" aria-labelledby="s5-1"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
-<div class="test-row" data-test="s5-2"><p id="s5-2">LOG2 triggers its connected accessory.</p><div class="test-options" role="group" aria-labelledby="s5-2"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
+<div class="test-row" data-test="s5-1"><p id="s5-1">Relay switches its connected accessory on and off.</p><div class="test-options" role="group" aria-labelledby="s5-1"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
+<div class="test-row" data-test="s5-2"><p id="s5-2">Logic output triggers its connected accessory.</p><div class="test-options" role="group" aria-labelledby="s5-2"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
 <div class="test-row" data-test="s5-4"><p id="s5-4">External SWITCH button triggers the expected action cleanly without double-fires.</p><div class="test-options" role="group" aria-labelledby="s5-4"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
 <div class="test-row" data-test="s5-5"><p id="s5-5">Camera meter and shutter work across a short shooting sequence.</p><div class="test-options" role="group" aria-labelledby="s5-5"><label><input type="checkbox" data-result="pass"> Pass</label><label><input type="checkbox" data-result="fail"> Fail</label></div></div>
 <label class="test-notes">Notes (optional)<textarea data-field="notes-5" rows="2"></textarea></label></section>

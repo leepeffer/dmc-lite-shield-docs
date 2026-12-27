@@ -85,7 +85,7 @@
     root.querySelector('[data-field="board"]').focus();
   });
   root.querySelector('#test-download').addEventListener('click', () => {
-    const lines = ['DMC Lite V2 — board test record', `Exported: ${new Date().toISOString()}`, summary(), ''];
+    const lines = ['DMC Lite — board test record', `Exported: ${new Date().toISOString()}`, summary(), ''];
     fields.filter(f => !f.dataset.field.startsWith('notes-')).forEach(f => {
       lines.push(`${f.parentElement.firstChild.textContent.trim()}: ${f.value || 'Not recorded'}`);
     });
@@ -99,7 +99,7 @@
     const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = `dmc-v2-${(current.fields.board || 'board-test').replace(/[^a-z0-9_-]/gi, '-').slice(0,80)}.txt`;
+    link.download = `dmc-lite-${(current.fields.board || 'board-test').replace(/[^a-z0-9_-]/gi, '-').slice(0,80)}.txt`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });

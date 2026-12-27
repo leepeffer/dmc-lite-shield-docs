@@ -47,6 +47,10 @@ markdown_extensions:
   - md_in_html
   - tables
 
+# Linked once, from the home page. Keep it out of the main menu.
+not_in_nav: |
+  /rev-2.md
+
 nav:
   - Home: index.md
   - Changelog: changelog.md
@@ -59,6 +63,7 @@ nav:
   - Hardware:
       - Specifications: hardware/specifications.md
       - Wiring & Connections: hardware/wiring.md
+      - 12 V Power Input: hardware/power.md
       - LED Indicators: hardware/indicators.md
       - Replacing a Driver: hardware/driver-replacement.md
   - Controls:
@@ -82,3 +87,4 @@ extra_css:
 
 extra_javascript:
   - javascripts/checklist.js
+  - javascripts/rev-2-links.js

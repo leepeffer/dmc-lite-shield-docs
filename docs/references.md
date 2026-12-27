@@ -14,11 +14,11 @@
 
 ## About this manual
 
-Written for the **V2 socketed DIP** DMC Lite Shield (October 2026 design) and checked against **Dragonframe 2026** documentation and the bundled `dmc-lite` README.
+Written for the **Rev 3** DMC Lite Shield (December 2026 design). Pins were checked against the `dmc-lite` sketch supplied with **Dragonframe 2027**.
 
-Items still being verified on physical production hardware:
+Not yet checked on a physical Rev 3 board:
 
-- Camera jack (`J6`) plug tip/ring/sleeve mapping for specific camera cables
-- Exact Dragonframe UI labels for `LOG1`/relay, `LOG2`, and camera test buttons
-- Full board-level relay load and accessory +5 V current ratings
-- Assembled hardware photos to supplement the current CAD diagrams
+- 12 V input operation, and changeover between USB and 12 V
+- Exact Dragonframe UI labels for the logic output, relay, and camera test buttons
+- Relay load and accessory +5 V current ratings
+- Assembled hardware photos to replace the current drawings

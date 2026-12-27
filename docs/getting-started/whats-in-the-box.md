@@ -4,9 +4,9 @@ Check your order confirmation or packing list for exact package contents.
 
 Before powering up:
 
-- Confirm your board is the **V2 socketed DIP** revision.
+- Confirm the text at the top edge says **`DMC Lite · Rev 3`**.
 - Inspect all headers and connectors for bent pins or shipping damage.
-- Check that all four socketed driver ICs (`U1`, `U2`, `U5`, `U6`) are seated squarely.
+- Check that all four socketed driver ICs (`U1`–`U4`) are fitted and seated squarely.
 - Photograph any damage before applying power.
 
 !!! note "Typically sold separately"
