@@ -22,3 +22,5 @@ Check your driver's input voltage, current, and timing against these outputs:
 
 - **RJ45:** differential 5 V (`STEP+`/`STEP−`, `DIR+`/`DIR−`)
 - **DB37:** single-ended 5 V (`STEP+`, `DIR+`)
+
+Choose one type. The board is [not designed to use RJ45 and DB37 at the same time](../hardware/wiring.md#one-connector-type).

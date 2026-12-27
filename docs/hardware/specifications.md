@@ -5,7 +5,7 @@
 | Host board | Arduino GIGA R1 WiFi |
 | Motion channels | 8 STEP/DIR axes *(up to 50 kHz sketch STEP rate)* |
 | RJ45 outputs (8×) | Differential 5 V `STEP+`/`STEP−` and `DIR+`/`DIR−` |
-| DB37 output (1×) | Single-ended 5 V `STEP+` and `DIR+` (same 8 channels) |
+| DB37 output (1×) | Single-ended 5 V `STEP+` and `DIR+` (same 8 channels; [not for use with RJ45 at the same time](wiring.md#one-connector-type)) |
 | Line-driver ICs | 4× socketed TI `AM26C31INE4` / `AM26C31IN` (16-pin PDIP) |
 | Screw terminal (`J5`) | 9 pins, 3.5 mm pitch |
 | Logic output | 5 V, 1 kΩ series resistor |

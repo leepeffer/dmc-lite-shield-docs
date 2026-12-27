@@ -6,6 +6,9 @@
 ### Can I plug the RJ45 ports into an Ethernet switch?
 **No.** They carry motor signals and +5 V. Never connect Ethernet or PoE.
 
+### Can I use the RJ45 ports and the DB37 at the same time?
+**No.** The board is not designed for this. Both carry the same 8 channels from the same driver chips. See [Use RJ45 or DB37, not both](hardware/wiring.md#one-connector-type).
+
 ### Does the shield power my motors?
 **No.** Each motor needs an external driver with its own power supply.
 

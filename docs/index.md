@@ -41,7 +41,7 @@ The **DMC Lite Shield (Rev 3)** turns an **Arduino GIGA R1 WiFi** into an 8-axis
 2. **Drivers (U1–U4):** Two axes each
 3. **Controls (J5):** 12 V, logic, relay, SWITCH, E-stop
 4. **RJ45 (1–8):** Motor outputs *(never Ethernet)*
-5. **DB37:** Same 8 axes, single-ended
+5. **DB37:** Same 8 axes, single-ended *(use instead of RJ45, not with it)*
 6. **LEDs:** Power, STEP, and control status
 
 [Open full diagram](assets/images/board-tour.svg)
