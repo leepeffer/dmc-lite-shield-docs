@@ -59,7 +59,14 @@
     - **Never plug into Ethernet or PoE.**
     - **V1 cables:** Pins **2 and 6** were `GND` on V1. A cable that grounds them can short the driver chip.
     - Use twisted pairs for **1/2** and **3/6**. For single-ended or optocoupled drivers, follow the driver's manual. Do not ground `STEP−` or `DIR−`.
-    - Do not use RJ45 and DB37 on the same channel at once without checking the combined load.
+    - **Use RJ45 or DB37, never both at the same time.** See [Use one connector type](#one-connector-type).
+
+---
+
+## Use RJ45 or DB37, not both { #one-connector-type }
+
+!!! warning "Do not use the RJ45 ports and the DB37 at the same time"
+    The board is not designed for this. The DB37 carries the same 8 channels as the RJ45 ports, from the same driver chips. It does not add more axes. Connect your drivers through the RJ45 ports **or** through the DB37, and leave the other type unplugged.
 
 ---
 

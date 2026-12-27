@@ -9,7 +9,7 @@
 <div class="guide-mobile" markdown>
 
 1. **Computer → GIGA + shield:** USB-C data cable
-2. **Shield → external driver:** RJ45 or DB37 signal cable
+2. **Shield → external driver:** RJ45 or DB37 signal cable *(not both)*
 3. **External driver → motor:** Motor cable
 4. **Motor power supply → external driver**
 
