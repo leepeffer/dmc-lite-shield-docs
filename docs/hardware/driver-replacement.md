@@ -1,24 +1,19 @@
 # Replacing a Driver
 
-The shield uses four **socketed** line-driver ICs (`U1`–`U4`), so you can replace a damaged chip without soldering. *(These are signal driver chips on the shield—not your external motor power drivers.)*
+Four **socketed** chips (`U1`–`U4`) send the motor signals. You can replace one without soldering.
 
-!!! info "Exact replacement part"
-    Order **Texas Instruments `AM26C31INE4`** or **`AM26C31IN`** in a **16-pin PDIP (package `N`)**.  
-    Surface-mount packages (`SOIC`, `SSOP`, `TSSOP`) will **not** fit the sockets.  
+!!! info "Replacement part"
+    **Texas Instruments `AM26C31INE4`** or **`AM26C31IN`**, **16-pin PDIP (package `N`)**. Surface-mount versions will **not** fit.  
     [TI part page](https://www.ti.com/product/AM26C31/part-details/AM26C31IN) · [Datasheet (PDF)](https://www.ti.com/lit/ds/symlink/am26c31.pdf)
 
 ## Socket-to-channel map
 
-Each IC drives `STEP` and `DIR` for two channels (both RJ45 and DB37):
-
-| Socket | Channels |
+| Socket | Channels (RJ45 and DB37) |
 |---|---|
 | `U1` | 1 & 2 |
 | `U2` | 3 & 4 |
 | `U3` | 5 & 6 |
 | `U4` | 7 & 8 |
-
-The channel numbers and a `1` for pin 1 are printed above each socket.
 
 <div class="guide-desktop" markdown>
 
@@ -32,20 +27,18 @@ The channel numbers and a `1` for pin 1 are printed above each socket.
 
 ![U3 and U4 socket orientation](../assets/images/driver-map-detail-2.svg)
 
-**Pin 1** is at the upper-left corner in this top view—always confirm against the notch/mark on the PCB.
-
 [Open full diagram](../assets/images/driver-map.svg)
 
 </div>
 
 ## Fix the cause first
 
-Before installing a new chip, unplug **all** power (USB, 12 V, and motor drivers) and check what damaged the old one—usually a shorted cable, a V1 cable grounding RJ45 pins 2/6, or miswired receiver inputs. If the socket or PCB looks scorched, contact [Support](../support.md) before powering up again.
+Look for a shorted cable, a V1 cable that grounds RJ45 pins 2 or 6, or incorrect receiver wiring. If the socket or board looks burnt, contact [Support](../support.md) before you apply power.
 
 ## Replacement steps
 
-1. **Power off and photograph.** Unplug USB, 12 V, and external drivers. Take a quick photo of the chip orientation, then verify **pin 1** against the notch/marking on the PCB (don't blindly trust how a faulty chip was inserted).
-2. **Pull the old IC.** Use ESD precautions and lift the chip straight out with a DIP extractor—don't pry against nearby parts or twist one end up sharply.
-3. **Seat the new IC.** Check the socket is clean and undamaged. Align **pin 1** with the PCB mark, make sure all 16 legs line up with their contacts, and press down evenly.
-4. **Double-check legs.** Inspect from the side to confirm no leg bent underneath or missed the socket, and that the notch faces the right way.
-5. **Test safely.** Power on via USB first (motor power **off**) and check for heat or anything unusual. Then reconnect one known-good axis and jog **both channels** on that IC slowly in both directions.
+1. **Power off.** Unplug USB, 12 V, and motor drivers. Photograph the chip.
+2. **Remove the old chip.** Use ESD precautions. Lift it straight out with a DIP extractor.
+3. **Fit the new chip.** Align **pin 1** with the mark on the board, not with the old chip. Line up all 16 legs and press down evenly.
+4. **Check the legs.** None must be bent or outside the socket.
+5. **Test.** With motor power **off**, connect USB and check for heat. Then slowly jog **both channels** of that chip in both directions.

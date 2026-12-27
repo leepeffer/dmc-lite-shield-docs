@@ -6,24 +6,24 @@ hide:
 
 # DMC Lite Shield Manual
 
-The **DMC Lite Shield (Rev 3)** plugs onto an **Arduino GIGA R1 WiFi** to turn it into an 8-axis **Dragonframe** motion-control controller—with differential motor outputs, replaceable driver chips, per-axis activity LEDs, trigger/E-stop controls, and an optional 12 V input.
+The **DMC Lite Shield (Rev 3)** turns an **Arduino GIGA R1 WiFi** into an 8-axis **Dragonframe** motion controller.
 
 !!! tip "Quick links"
-    - **Upgrading from V1?** [See what changed](changelog.md) *(check your RJ45 cables first!)*
-    - **Testing a new board?** [Open the interactive test checklist](testing.md)
+    - **Upgrading from V1?** [Check your RJ45 cables first](changelog.md#upgrading-from-v1)
+    - **Testing a new board?** [Open the test checklist](testing.md)
     - **Board marked Rev 2?** [First five boards (Rev 2)](rev-2.md)
 
 ## Quick start: first motor movement
 
-1. **[Connect the hardware](getting-started/overview.md)** — Mount the shield on the GIGA and wire one axis with all power off.
-2. **[Flash the Arduino](setup/firmware.md)** — Upload the paired `dmc_m7` and `dmc_m4` sketches *(or download our preconfigured ZIPs)*.
-3. **[Connect Dragonframe](setup/dragonframe.md)** — Add a `dmc-lite` connection, verify E-stop, and jog one axis slowly.
+1. **[Connect the hardware](getting-started/overview.md)** — Mount the shield and wire one axis.
+2. **[Flash the Arduino](setup/firmware.md)** — Upload `dmc_m7` and `dmc_m4`.
+3. **[Connect Dragonframe](setup/dragonframe.md)** — Test the E-stop, then jog one axis slowly.
 
 !!! warning "Four rules before you power up"
-    - **RJ45 ports are not Ethernet.** Never plug them into a network switch or PoE port.
-    - **The shield sends signals only.** External motor drivers and their own power supply power your motors.
-    - **`J5` pin 1 is a 12 V input.** Connect only regulated 12 V DC. Never connect 24 V.
-    - **Power off first.** Disconnect USB, 12 V, and motor power before changing cables or removing driver chips.
+    - **RJ45 ports are not Ethernet.** Never connect a network switch or PoE.
+    - **The shield does not power motors.** Use external drivers with their own supply.
+    - **`J5` pin 1 is a 12 V input.** Never connect 24 V.
+    - **Power off first.** Disconnect USB, 12 V, and motor power before you change cables or chips.
 
 ## Board tour
 
@@ -37,12 +37,12 @@ The **DMC Lite Shield (Rev 3)** plugs onto an **Arduino GIGA R1 WiFi** to turn i
 
 ![Board tour overview](assets/images/board-tour-detail-1.svg)
 
-1. **Camera (J6):** Meter and shutter contact closures.
-2. **Drivers (U1–U4):** Socketed line-driver ICs, two axes each.
-3. **Controls (J5):** 12 V input, logic output, relay, SWITCH, and E-stop terminals.
-4. **RJ45 (1–8):** Differential STEP/DIR motor outputs *(never Ethernet)*.
-5. **DB37:** Same 8 axes as single-ended outputs.
-6. **LEDs:** Power, per-axis STEP activity, and control status.
+1. **Camera (J6):** Meter and shutter
+2. **Drivers (U1–U4):** Two axes each
+3. **Controls (J5):** 12 V, logic, relay, SWITCH, E-stop
+4. **RJ45 (1–8):** Motor outputs *(never Ethernet)*
+5. **DB37:** Same 8 axes, single-ended
+6. **LEDs:** Power, STEP, and control status
 
 [Open full diagram](assets/images/board-tour.svg)
 
@@ -50,15 +50,13 @@ The **DMC Lite Shield (Rev 3)** plugs onto an **Arduino GIGA R1 WiFi** to turn i
 
 ## Key connectors and components
 
-Click any view to enlarge.
-
 <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));" markdown>
 
 [![Eight RJ45 motor ports highlighted.](assets/images/focus-rj45.svg)](assets/images/focus-rj45.svg)
 
 <div class="guide-mobile" markdown>
 
-**8× RJ45 motor ports** — CH1–4 top, CH5–8 bottom. Differential STEP/DIR to external drivers.
+**RJ45 motor ports** — CH1–4 top, CH5–8 bottom
 
 </div>
 
@@ -66,7 +64,7 @@ Click any view to enlarge.
 
 <div class="guide-mobile" markdown>
 
-**DB37 output** — Same 8 axes, single-ended positive signals.
+**DB37 motor output**
 
 </div>
 
@@ -74,7 +72,7 @@ Click any view to enlarge.
 
 <div class="guide-mobile" markdown>
 
-**4× socketed driver ICs** — U1–U4 (`AM26C31IN` / `AM26C31INE4`, 16-pin PDIP).
+**Replaceable drivers** — U1–U4
 
 </div>
 
@@ -82,7 +80,7 @@ Click any view to enlarge.
 
 <div class="guide-mobile" markdown>
 
-**J5 screw terminal** — 12 V input, GND, logic output, dry-contact relay, SWITCH, and E-stop.
+**J5 screw terminal**
 
 </div>
 
@@ -92,14 +90,14 @@ Click any view to enlarge.
 
 | Topic | Go to |
 |---|---|
-| Connector pinouts & cable wiring | [Wiring & Connections](hardware/wiring.md) |
-| Powering the board from 12 V | [12 V Power Input](hardware/power.md) |
-| Flashing M7/M4 sketches | [Flash Arduino](setup/firmware.md) |
-| What every board LED means | [LED Indicators](hardware/indicators.md) |
-| Pushbuttons, relay, and logic triggers | [Triggers, Switches & Relay](setup/triggers.md) |
-| Wiring and testing a stop switch | [E-Stop Setup](setup/estop.md) |
-| Swapping a damaged driver chip | [Replacing a Driver](hardware/driver-replacement.md) |
-| Hardware limits and specs | [Specifications](hardware/specifications.md) |
-| Fixing common issues | [Troubleshooting](troubleshooting.md) · [FAQ](faq.md) |
+| Pinouts & cables | [Wiring & Connections](hardware/wiring.md) |
+| 12 V power | [12 V Power Input](hardware/power.md) |
+| Firmware | [Flash Arduino](setup/firmware.md) |
+| Board LEDs | [LED Indicators](hardware/indicators.md) |
+| Buttons, relay & logic triggers | [Triggers, Switches & Relay](setup/triggers.md) |
+| Stop switch | [E-Stop Setup](setup/estop.md) |
+| Damaged driver chip | [Replacing a Driver](hardware/driver-replacement.md) |
+| Limits and specs | [Specifications](hardware/specifications.md) |
+| Problems | [Troubleshooting](troubleshooting.md) · [FAQ](faq.md) |
 
-*This manual covers the board marked `DMC Lite · Rev 3`. V1 uses different pinouts. Diagrams are drawings of the Rev 3 design—see [Illustration Sources](image-plan.md).*
+*For boards marked `DMC Lite · Rev 3`. V1 has different pinouts. [Illustration sources](image-plan.md)*

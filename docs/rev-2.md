@@ -5,27 +5,23 @@ description: Firmware, pin mapping, and wiring differences for the first five DM
 
 # First five boards (Rev 2)
 
-This page is only for the first five boards. They have **`DMC Lite · Rev 2`** printed at the top edge and a **7-pin** `J5` terminal. If your board says **Rev 3**, go back to the [main manual](index.md).
+Only for boards marked **`DMC Lite · Rev 2`**, with a **7-pin** `J5` terminal. For Rev 3, use the [main manual](index.md).
 
 !!! danger "Use this page for firmware and `J5` wiring"
-    Rev 2 has swapped Arduino header pins, and `J5` has different pin numbers. Do not use Rev 3 firmware, unchanged Dragonframe sketches, or Rev 3 `J5` pin numbers on a Rev 2 board.
+    Do not use Rev 3 firmware, unchanged Dragonframe sketches, or Rev 3 `J5` pin numbers on a Rev 2 board.
 
 [![Rev 2 board, isometric view.](assets/images/rev-2-board-isometric.png)](assets/images/rev-2-board-isometric.png)
 
 ## Firmware
 
-Download the ZIP that matches your E-stop contact:
-
-| Download | When Dragonframe receives a stop request |
+| Download | Stops when |
 |---|---|
 | [Normally-open E-stop (ZIP)](downloads/dmc-lite-v2-first-five-swapped-pinouts-2026-11-09-normally-open.zip) | Contact closes |
 | [Normally-closed E-stop (ZIP)](downloads/dmc-lite-v2-first-five-swapped-pinouts-2026-11-28-normally-closed.zip) | Contact opens, or a wire breaks |
 
-1. Upload **both** `dmc_m7` and `dmc_m4`. Follow the [upload steps](setup/firmware.md#upload-both-cores-in-arduino-ide). M7 alone does not correct the motor pins.
-2. Disconnect all power, including USB. Then reconnect.
+1. [Upload](setup/firmware.md#upload-both-cores-in-arduino-ide) **both** `dmc_m7` and `dmc_m4`. M7 alone does not correct the motor pins.
+2. Disconnect all power, including USB, then reconnect.
 3. Test the E-stop, then jog one unloaded motor slowly in both directions.
-
-`START-HERE.txt` in the ZIP has the full instructions.
 
 ## J5 terminal
 
@@ -51,11 +47,9 @@ Download the ZIP that matches your E-stop contact:
 | 6 | `E-STOP` | Stop contact to GND |
 | 7 | `GND` | Common ground |
 
-Rev 2 has **no 12 V input**. The USB port or the GIGA supplies power.
+Rev 2 has **no 12 V input**.
 
 ## Arduino GIGA pins
-
-The Rev 2 ZIPs already contain these settings.
 
 | Function | Rev 2 pins |
 |---|---|
@@ -67,7 +61,7 @@ The Rev 2 ZIPs already contain these settings.
 | `SWITCH` input | `D48` |
 | Camera meter / shutter | `D53` / `D52` |
 
-With this firmware, the first Dragonframe logic output drives the **relay** and the second drives the **logic terminal**. On Rev 3, the order is the opposite.
+The first Dragonframe logic output drives the **relay**. The second drives the **logic terminal**.
 
 ## Driver sockets
 
@@ -92,10 +86,10 @@ With this firmware, the first Dragonframe logic output drives the **relay** and 
 
 </div>
 
-The chips and the [replacement steps](hardware/driver-replacement.md#replacement-steps) are the same as on Rev 3.
+Use the same chips and [replacement steps](hardware/driver-replacement.md#replacement-steps) as Rev 3.
 
-## What is the same as Rev 3
+## Same as Rev 3
 
-- [RJ45](hardware/wiring.md#rj45-motor-outputs), [DB37](hardware/wiring.md#db37-motor-outputs), and [camera](hardware/wiring.md#j6-camera-remote-release) connector pinouts
+- [RJ45](hardware/wiring.md#rj45-motor-outputs), [DB37](hardware/wiring.md#db37-motor-outputs), and [camera](hardware/wiring.md#j6-camera-remote-release) pinouts
 - [First motor movement](setup/dragonframe.md) and the [board test checklist](testing.md) *(skip the 12 V test)*
-- [LED meanings](hardware/indicators.md). The blue STEP LEDs stay lit slightly longer after each pulse.
+- [LED meanings](hardware/indicators.md)
