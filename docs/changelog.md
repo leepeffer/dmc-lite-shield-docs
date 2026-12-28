@@ -31,5 +31,5 @@ description: What changed from DMC Lite Shield V1 to Rev 3 — differential moto
 
 1. **Move your E-stop to `J5`.** Use [pins 8 and 9](setup/estop.md).
 2. **Replace the firmware.** Do not use V1 sketches. See [Flash Arduino](setup/firmware.md).
-3. **Check your enclosure.** Connector positions and mounting holes changed.
+3. **Check your enclosure.** Connector positions and mounting holes changed. The [V1 3D printed case](references.md#3d-printed-case-v1) does not fit Rev 3.
 4. **Test before you shoot.** Start with [Connect Hardware](getting-started/overview.md).
