@@ -7,7 +7,7 @@
 
 ## What to send
 
-- **Board:** revision (the marking on the board, e.g. `DMC Lite · Rev 3`) and clear photos of the board and wiring
+- **Board:** revision (the marking on the board, e.g. `DMC Lite · Rev 2.1`) and clear photos of the board and wiring
 - **Software:** Dragonframe version, OS, and firmware ZIP or `config.h` settings
 - **Hardware:** motor driver, motor supply, 12 V supply (if used), and affected channels
 - **Symptoms:** what you did, what happened, which LEDs lit, and any error messages

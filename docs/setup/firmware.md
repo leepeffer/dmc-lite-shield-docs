@@ -21,7 +21,7 @@ The GIGA has two cores. Upload **two matching sketches**: `dmc_m7` and `dmc_m4`.
 
 ## Option A: Preconfigured downloads { #ready-to-upload-sketches }
 
-E-stop and `SWITCH` are already on. Use only on Rev 2.1 boards: a **9-pin** `J5` terminal, marked **`DMC Lite · Rev 3`**. Choose the ZIP that matches your E-stop contact:
+E-stop and `SWITCH` are already on. Use only on Rev 2.1 boards: a **9-pin** `J5` terminal, marked **`DMC Lite · Rev 2.1`**. Choose the ZIP that matches your E-stop contact:
 
 | Download | E-stop behavior |
 |---|---|

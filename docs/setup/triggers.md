@@ -51,6 +51,6 @@ Use `J5` to trigger external gear from Dragonframe, or to trigger Dragonframe fr
 
 ## Logic output (5 V)
 
-1. Connect **pin 4** *(printed `LOG2` or `LOGIC 0`)* to the receiver's trigger input and **pin 3** to its signal common.
+1. Connect **pin 4** *(printed `LOGIC 0`)* to the receiver's trigger input and **pin 3** to its signal common.
 2. Use it only for high-impedance logic inputs—not lamps, relays, or motors.
 3. Select the output that lights `D27`, choose your event, and test it.

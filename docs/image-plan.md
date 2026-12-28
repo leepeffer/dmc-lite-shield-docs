@@ -1,6 +1,6 @@
 # Illustration Sources
 
-- **Board views (`board-*.webp`):** Views of the assembled Rev 2.1 board in Fusion (3D PCB v13, board v23, December 2026). The relay, `J5`, and DB37 contact colors are corrected to agree with the real parts.
+- **Board views (`board-*.webp`):** Views of the assembled Rev 2.1 board in Fusion (board layout of 27 December 2026). The relay, `J5`, and DB37 contact colors are corrected to agree with the real parts.
 - **`rev-2-*` images:** For the first five boards only. The script does not rebuild them.
 
 ## Reading the diagrams

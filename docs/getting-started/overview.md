@@ -17,7 +17,7 @@
 
 </div>
 
-Check your [equipment list](prerequisites.md) and confirm that you have a Rev 2.1 board: a **9-pin** `J5` terminal, marked **`DMC Lite · Rev 3`**.
+Check your [equipment list](prerequisites.md) and confirm that you have a Rev 2.1 board: a **9-pin** `J5` terminal, marked **`DMC Lite · Rev 2.1`**.
 
 1. **Power everything off.** Unplug USB, 12 V, and motor power.
 2. **Mount the shield on the GIGA.** Align all header pins, then press down evenly. Do not force it.

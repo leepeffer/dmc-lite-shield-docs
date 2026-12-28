@@ -77,7 +77,7 @@ f.footer();f.save('led-map.svg')
 # Terminal crop. J5 is at R90: pin 9 is at the top, pin 1 is at the bottom.
 f=Figure('J5: the nine screw terminals','Same view as the board tour. Pin 1 (+12V) is at the bottom, nearest to CH4.',850)
 crop=(975,70,225,520);k=570/520;f.board(100,140,300,570,crop);left=100+(300-225*k)/2
-rows=[(9,'GND','Common ground'),(8,'E-STOP','Stop contact to GND'),(7,'SWITCH','Normally open button to GND'),(6,'RLY OUT','Relay contact B'),(5,'RLY IN','Relay contact A'),(4,'LOGIC OUTPUT','5 V trigger signal (printed LOG2)'),(3,'GND','Common ground'),(2,'GND','12 V supply negative'),(1,'+12V','12 V DC supply positive — input')]
+rows=[(9,'GND','Common ground'),(8,'E-STOP','Stop contact to GND'),(7,'SWITCH','Normally open button to GND'),(6,'RLY OUT','Relay contact B'),(5,'RLY IN','Relay contact A'),(4,'LOGIC OUTPUT','5 V trigger signal (printed LOGIC 0)'),(3,'GND','Common ground'),(2,'GND','12 V supply negative'),(1,'+12V','12 V DC supply positive — input')]
 for n,t,d in rows:
  x,y=P(36.55,-28.1+3.5*(n-1));x=left+(x-crop[0])*k;y=140+(y-crop[1])*k
  c=AMBER if n==1 else BLUE

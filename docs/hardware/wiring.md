@@ -131,7 +131,7 @@ Check any legacy or Kuper adapter cable pin by pin.
 | 1 | `+12V` | 12 V DC supply positive *([optional](power.md))* |
 | 2 | `GND` | 12 V supply negative |
 | 3 | `GND` | Ground for the logic output |
-| 4 | Logic output *(printed `LOG2` or `LOGIC 0`)* | 5 V logic-trigger input |
+| 4 | Logic output *(printed `LOGIC 0`)* | 5 V logic-trigger input |
 | 5 | `RLY IN` | Relay dry contact, side A *(supplies no voltage)* |
 | 6 | `RLY OUT` | Relay dry contact, side B *(supplies no voltage)* |
 | 7 | `SWITCH` | Normally open pushbutton to `GND` (pin 9) |
