@@ -100,4 +100,4 @@ The **DMC Lite Shield (Rev 2.1)** turns an **Arduino GIGA R1 WiFi** into an 8-ax
 | Limits and specs | [Specifications](hardware/specifications.md) |
 | Problems | [Troubleshooting](troubleshooting.md) · [FAQ](faq.md) |
 
-*For Rev 2.1 boards, marked `DMC Lite · Rev 3`. V1 has different pinouts. [Illustration sources](image-plan.md)*
+*For Rev 2.1 boards, marked `DMC Lite · Rev 2.1`. V1 has different pinouts. [Illustration sources](image-plan.md)*
