@@ -5,10 +5,10 @@ description: Firmware, pin mapping, and wiring differences for the first five DM
 
 # First five boards (Rev 2)
 
-Only for boards marked **`DMC Lite · Rev 2`**, with a **7-pin** `J5` terminal. For Rev 3, use the [main manual](index.md).
+Only for boards marked **`DMC Lite · Rev 2`**, with a **7-pin** `J5` terminal. For Rev 2.1, use the [main manual](index.md).
 
 !!! danger "Use this page for firmware and `J5` wiring"
-    Do not use Rev 3 firmware, unchanged Dragonframe sketches, or Rev 3 `J5` pin numbers on a Rev 2 board.
+    Do not use Rev 2.1 firmware, unchanged Dragonframe sketches, or Rev 2.1 `J5` pin numbers on a Rev 2 board.
 
 [![Rev 2 board, isometric view.](assets/images/rev-2-board-isometric.png)](assets/images/rev-2-board-isometric.png)
 
@@ -86,9 +86,9 @@ The first Dragonframe logic output drives the **relay**. The second drives the *
 
 </div>
 
-Use the same chips and [replacement steps](hardware/driver-replacement.md#replacement-steps) as Rev 3.
+Use the same chips and [replacement steps](hardware/driver-replacement.md#replacement-steps) as Rev 2.1.
 
-## Same as Rev 3
+## Same as Rev 2.1
 
 - [RJ45](hardware/wiring.md#rj45-motor-outputs), [DB37](hardware/wiring.md#db37-motor-outputs), and [camera](hardware/wiring.md#j6-camera-remote-release) pinouts
 - [First motor movement](setup/dragonframe.md) and the [board test checklist](testing.md) *(skip the 12 V test)*

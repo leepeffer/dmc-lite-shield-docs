@@ -2,7 +2,7 @@
 
 ## Required
 
-- **DMC Lite Shield (Rev 3)** and **Arduino GIGA R1 WiFi**
+- **DMC Lite Shield (Rev 2.1)** and **Arduino GIGA R1 WiFi**
 - **Computer with Dragonframe** *(2024.01 or newer)* and a **USB-C data cable**
 - **External STEP/DIR driver** and motor for each axis
 - **Motor power supply** for your drivers

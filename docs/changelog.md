@@ -1,16 +1,16 @@
 ---
 title: Changelog
-description: What changed from DMC Lite Shield V1 to Rev 3 — differential motor outputs, replaceable drivers, per-axis LEDs, trigger controls, and a 12 V input.
+description: What changed from DMC Lite Shield V1 to Rev 2.1 — differential motor outputs, replaceable drivers, per-axis LEDs, trigger controls, and a 12 V input.
 ---
 
-# Changelog: V1 → Rev 3
+# Changelog: V1 → Rev 2.1
 
 !!! note "Status: December 2026"
-    No Rev 3 board has been bench-tested yet. Small details can still change.
+    No Rev 2.1 board has been bench-tested yet. Small details can still change.
 
-[![Rev 3 J5 screw terminal at the right edge of the board.](assets/images/board-j5.webp)](assets/images/board-j5.webp)
+[![Rev 2.1 J5 screw terminal at the right edge of the board.](assets/images/board-j5.webp)](assets/images/board-j5.webp)
 
-| Feature | V1 | Rev 3 |
+| Feature | V1 | Rev 2.1 |
 |---|---|---|
 | RJ45 motor signals | Single-ended `STEP`/`DIR` | Differential `STEP+`/`STEP−` & `DIR+`/`DIR−` |
 | Line-driver ICs | 2× soldered buffers | 4× [replaceable](hardware/driver-replacement.md) `AM26C31` (2 axes each) |
@@ -31,5 +31,5 @@ description: What changed from DMC Lite Shield V1 to Rev 3 — differential moto
 
 1. **Move your E-stop to `J5`.** Use [pins 8 and 9](setup/estop.md).
 2. **Replace the firmware.** Do not use V1 sketches. See [Flash Arduino](setup/firmware.md).
-3. **Check your enclosure.** Connector positions and mounting holes changed. The [V1 3D printed case](references.md#3d-printed-case-v1) does not fit Rev 3.
+3. **Check your enclosure.** Connector positions and mounting holes changed. The [V1 3D printed case](references.md#3d-printed-case-v1) does not fit Rev 2.1.
 4. **Test before you shoot.** Start with [Connect Hardware](getting-started/overview.md).

@@ -12,7 +12,7 @@
 
 ## 3D printed case (V1)
 
-This case fits the **V1 board only**. It does not fit Rev 3.
+This case fits the **V1 board only**. It does not fit Rev 2.1.
 
 | Part | File |
 |---|---|
@@ -23,7 +23,7 @@ This case fits the **V1 board only**. It does not fit Rev 3.
 
 ## About this manual
 
-Pins were checked against the **Dragonframe 2027** `dmc-lite` sketch. Not yet checked on a physical Rev 3 board:
+Pins were checked against the **Dragonframe 2027** `dmc-lite` sketch. Not yet checked on a physical Rev 2.1 board:
 
 - 12 V input, and changeover between USB and 12 V
 - Dragonframe labels for the logic output, relay, and camera test buttons

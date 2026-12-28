@@ -1,6 +1,6 @@
 # Specifications
 
-| Feature | Rev 3 |
+| Feature | Rev 2.1 |
 |---|---|
 | Host board | Arduino GIGA R1 WiFi |
 | Motion channels | 8 STEP/DIR axes *(up to 50 kHz sketch STEP rate)* |

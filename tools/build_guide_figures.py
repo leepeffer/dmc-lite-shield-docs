@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the SVG figures from the CAD views of the assembled Rev 3 board.
+"""Build the SVG figures from the CAD views of the assembled Rev 2.1 board.
 
     uv run --with pillow python tools/build_guide_figures.py
 
@@ -50,7 +50,7 @@ class Figure:
  def card(self,x,y,num,title,lines,w=620,color=BLUE):
   self.box(x,y,w,86+max(0,len(lines)-1)*26);self.dot(x+28,y+29,num,color);self.text(x+57,y+36,title,25,bold=True)
   for i,s in enumerate(lines):self.text(x+57,y+65+i*26,s,20,color=MUTED)
- def footer(self,s='Rev 3 • CAD view of the assembled board • Power off before changing wiring.'):
+ def footer(self,s='Rev 2.1 • CAD view of the assembled board • Power off before changing wiring.'):
   self.text(40,self.h-24,s,18,color=MUTED)
  def save(self,name):
   (OUT/name).write_text(''.join(self.items)+'</svg>\n')
@@ -191,7 +191,7 @@ for name,title,sub,regions,note in focuses:
  for x,y,w,h in regions:
   parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="none" stroke="{BLUE}" stroke-width="5"/>')
  parts += ['</svg>',f'<text x="30" y="985" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="{INK}">{escape(note)}</text>',
-  f'<text x="30" y="1037" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="{MUTED}">Rev 3 • CAD view of the assembled board.</text></svg>']
+  f'<text x="30" y="1037" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="{MUTED}">Rev 2.1 • CAD view of the assembled board.</text></svg>']
  (OUT/name).write_text(''.join(parts)+'\n')
 print('Built 15 SVG figures.')
 
