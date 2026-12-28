@@ -1,4 +1,4 @@
-"""Fusion script: capture the Rev 3 3D PCB for the manual figures.
+"""Fusion script: capture the Rev 2.1 3D PCB for the manual figures.
 
 Run in Fusion with the 3D PCB "DMC-Lite-Rev3-10P" open. It changes only the view and
 does not save the document. Then run prepare_board_images.py on the output folder.

@@ -2,7 +2,7 @@
 
 Your packing list shows the exact contents. Before you apply power:
 
-- Confirm that the board says **`DMC Lite · Rev 3`**.
+- Confirm that you have a Rev 2.1 board: a **9-pin** `J5` terminal, marked **`DMC Lite · Rev 3`**.
 - Look for bent pins and shipping damage. Photograph any damage.
 - Check that all four driver chips (`U1`–`U4`) are fully seated.
 

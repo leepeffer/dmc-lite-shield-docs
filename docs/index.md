@@ -6,7 +6,7 @@ hide:
 
 # DMC Lite Shield Manual
 
-The **DMC Lite Shield (Rev 3)** turns an **Arduino GIGA R1 WiFi** into an 8-axis **Dragonframe** motion controller.
+The **DMC Lite Shield (Rev 2.1)** turns an **Arduino GIGA R1 WiFi** into an 8-axis **Dragonframe** motion controller.
 
 !!! tip "Quick links"
     - **Upgrading from V1?** [Check your RJ45 cables first](changelog.md#upgrading-from-v1)
@@ -29,7 +29,7 @@ The **DMC Lite Shield (Rev 3)** turns an **Arduino GIGA R1 WiFi** into an 8-axis
 
 <div class="guide-desktop" markdown>
 
-[![Rev 3 top-view board tour: camera, replaceable drivers, controls, eight RJ45 ports, DB37 and indicators.](assets/images/board-tour.svg)](assets/images/board-tour.svg)
+[![Rev 2.1 top-view board tour: camera, replaceable drivers, controls, eight RJ45 ports, DB37 and indicators.](assets/images/board-tour.svg)](assets/images/board-tour.svg)
 
 </div>
 
@@ -100,4 +100,4 @@ The **DMC Lite Shield (Rev 3)** turns an **Arduino GIGA R1 WiFi** into an 8-axis
 | Limits and specs | [Specifications](hardware/specifications.md) |
 | Problems | [Troubleshooting](troubleshooting.md) · [FAQ](faq.md) |
 
-*For boards marked `DMC Lite · Rev 3`. V1 has different pinouts. [Illustration sources](image-plan.md)*
+*For Rev 2.1 boards, marked `DMC Lite · Rev 3`. V1 has different pinouts. [Illustration sources](image-plan.md)*

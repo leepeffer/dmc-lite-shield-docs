@@ -1,10 +1,10 @@
 # DMC Lite Shield — owner's manual
 
-Public documentation for the **Rev 3 shield** used with Arduino GIGA R1 WiFi and Dragonframe.
+Public documentation for the **Rev 2.1 shield** used with Arduino GIGA R1 WiFi and Dragonframe.
 
 Start with the [owner's guide](docs/index.md). Find [connector pinouts](docs/hardware/wiring.md), [LED meanings](docs/hardware/indicators.md), [replacement drivers](docs/hardware/driver-replacement.md), and [triggers, switches and relays](docs/setup/triggers.md).
 
-This edition describes the Rev 3 design of December 2026. No Rev 3 board has been bench-tested yet. The first five boards (Rev 2) have [one separate page](docs/rev-2.md), linked once from the home page. Keep Rev 2 notes there, not in the main pages. This manual does not apply to V1.
+Rev 2.1 boards are marked `DMC Lite · Rev 3`. This edition describes the Rev 2.1 design of December 2026. No Rev 2.1 board has been bench-tested yet. The first five boards (Rev 2) have [one separate page](docs/rev-2.md), linked once from the home page. Keep Rev 2 notes there, not in the main pages. This manual does not apply to V1.
 
 ## Edit and preview
 
