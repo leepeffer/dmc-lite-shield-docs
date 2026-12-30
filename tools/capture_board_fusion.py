@@ -1,6 +1,6 @@
 """Fusion script: capture the Rev 2.1 3D PCB for the manual figures.
 
-Run in Fusion with the 3D PCB "DMC-Lite-Rev3-10P" open. First update the 3D PCB from the
+Run in Fusion with the 3D PCB of the shield ("DMC-Lite-Rev...-10P") open. First update the 3D PCB from the
 board. The script changes only the view and does not save the document. Then run prepare_board_images.py on the output folder.
 """
 import os
@@ -20,7 +20,7 @@ def run(_):
     app = adsk.core.Application.get()
     previous = app.activeDocument
     doc = next(d for d in app.documents
-               if d.name.startswith('DMC-Lite-Rev3-10P') and d.objectType == 'adsk::fusion::FusionDocument')
+               if d.name.startswith('DMC-Lite-Rev') and '-10P' in d.name and d.objectType == 'adsk::fusion::FusionDocument')
     os.makedirs(OUT, exist_ok=True)
     doc.activate()
     view = app.activeViewport
